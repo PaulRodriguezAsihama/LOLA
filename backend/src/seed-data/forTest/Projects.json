@@ -1,0 +1,88 @@
+[
+  {
+    "id": "afb5ec4a-644d-4825-bd3a-622f4f120eed",
+    "createdAt": "2024-12-05T17:47:37Z",
+    "updatedAt": "2024-12-05T17:47:37Z",
+    "companyId": "8895f9a2-5583-4906-9cba-b79a0b09c692"
+  },
+  {
+    "id": "f65f4692-ceb2-4acc-aa4c-6ef3f2823dfb",
+    "createdAt": "2024-11-22T10:14:16Z",
+    "updatedAt": "2024-11-22T10:14:16Z",
+    "companyId": "29c6cf68-fda1-4156-9632-87fdb2010ba5"
+  },
+  {
+    "id": "ffc06d11-62c0-475f-900c-b97221c396d6",
+    "createdAt": "2024-12-08T03:57:29Z",
+    "updatedAt": "2024-12-08T03:57:29Z",
+    "companyId": "fd50b532-fb7a-45a0-b4e3-15a6189830a5"
+  },
+  {
+    "id": "18110ca0-550b-46fe-b547-2f3d4a36b061",
+    "createdAt": "2024-11-22T13:17:32Z",
+    "updatedAt": "2024-11-22T13:17:32Z",
+    "companyId": "8d255bf0-51fe-432d-b07b-360533330d37"
+  },
+  {
+    "id": "692e9c95-266a-4259-8dad-34b8cac39eb1",
+    "createdAt": "2024-11-13T18:03:29Z",
+    "updatedAt": "2024-11-13T18:03:29Z",
+    "companyId": "eb874b5e-77aa-456c-ae2f-c38fc7db8c02"
+  },
+  {
+    "id": "af20ce9d-0946-4392-bfaf-8b715ee5d665",
+    "createdAt": "2024-11-14T13:02:44Z",
+    "updatedAt": "2024-11-14T13:02:44Z",
+    "companyId": "a5e78685-619a-49c2-9bd0-2913d324f1ae"
+  },
+  {
+    "id": "f1b868e0-9970-4fd2-9003-8aa1c2befc84",
+    "createdAt": "2024-11-20T04:18:54Z",
+    "updatedAt": "2024-11-20T04:18:54Z",
+    "companyId": "8e4b2fed-5385-4f2f-80af-cc52c3ba2c12"
+  },
+  {
+    "id": "5cb3b486-32ca-45ba-adbc-5bc56261e1b9",
+    "createdAt": "2024-12-01T00:04:42Z",
+    "updatedAt": "2024-12-01T00:04:42Z",
+    "companyId": "bf5ba2d7-0587-410b-86d9-0d567230d680"
+  },
+  {
+    "id": "3c43b9bd-47c7-47d9-bdff-d9870d1309aa",
+    "createdAt": "2024-11-22T07:09:41Z",
+    "updatedAt": "2024-11-22T07:09:41Z",
+    "companyId": "9c841bed-e4d3-44f7-a90b-d40aad7eb8f6"
+  },
+  {
+    "id": "70234d40-f9e4-45ef-a97f-c5894936169b",
+    "createdAt": "2024-12-08T23:22:57Z",
+    "updatedAt": "2024-12-08T23:22:57Z",
+    "companyId": "60613c8a-2166-4795-b4c0-1794cf1a2e98"
+  },
+  {
+    "id": "a5b2cebf-77f0-4096-bbd1-98a4900e3024",
+    "createdAt": "2024-12-02T10:19:26Z",
+    "updatedAt": "2024-12-02T10:19:26Z",
+    "companyId": "0129441e-011a-4b5f-8120-a143c2d4e00a"
+  },
+  {
+    "id": "9da004b7-6131-4627-aa1a-0edef29aceda",
+    "createdAt": "2024-11-27T17:12:06Z",
+    "updatedAt": "2024-11-27T17:12:06Z",
+    "companyId": "d754083b-22c9-47f1-a7df-5eaf9849fa63",
+    "headerTitle": "porta volutpat",
+    "headerSubtitle": "nunc commodo placerat praesent blandit nam nulla integer pede justo lacinia eget",
+    "descrTitle": "vestibulum",
+    "descrSubtitle": "ultrices vel augue vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia",
+    "descrVideoLink": "http://bizjournals.com/cum/sociis/natoque/penatibus/et/magnis.js",
+    "newsSubtitle": "quam suspendisse potenti nullam porttitor lacus at turpis donec posuere metus vitae ipsum aliquam",
+    "colorPaletteId": "43d93487-a548-4b61-91dc-5d34e9600e1e",
+    "fontId": "e3b16f43-6d9f-4ac1-91b1-4098c0ae68f7",
+    "tags": [
+      "furniture",
+      "permanent"
+    ],
+    "recoveryWallet": "AU8o5yqruNLFp4gQRH6yyZUrmyMftQ2dhcgfenx7n5DG",
+    "isPermanent": false
+  }
+]

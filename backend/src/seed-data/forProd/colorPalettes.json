@@ -1,0 +1,92 @@
+[
+  {
+    "id": "beda751a-7e71-4bfb-8c24-97738d684e85",
+    "primary": "#1A73E8",
+    "secondary": "#4A4A4A",
+    "tertiary": "#2C2C2C",
+    "quaternary": "#4285F4",
+    "background": "#F9FAFB",
+    "sections": "#E8F0FE"
+  },
+  {
+    "id": "43d93487-a548-4b61-91dc-5d34e9600e1e",
+    "primary": "#FF5722",
+    "secondary": "#3E3E3E",
+    "tertiary": "#212121",
+    "quaternary": "#FF784E",
+    "background": "#FFFFFF",
+    "sections": "#FFE8E1"
+  },
+  {
+    "id": "d682602a-fbb0-460a-8849-3f4168dbbf07",
+    "primary": "#8E44AD",
+    "secondary": "#444444",
+    "tertiary": "#2C3E50",
+    "quaternary": "#9B59B6",
+    "background": "#F4F6F7",
+    "sections": "#E8DAEF"
+  },
+  {
+    "id": "a3977c93-d14e-4272-a0ab-83b6598dabc7",
+    "primary": "#2ECC71",
+    "secondary": "#4F4F4F",
+    "tertiary": "#2C3E50",
+    "quaternary": "#58D68D",
+    "background": "#F7F9F9",
+    "sections": "#EAFAF1"
+  },
+  {
+    "id": "a1a18f37-383e-41e4-b23f-f6d7cc2a1118",
+    "primary": "#E74C3C",
+    "secondary": "#333333",
+    "tertiary": "#2C2C2C",
+    "quaternary": "#EC7063",
+    "background": "#FAFAFA",
+    "sections": "#F9E5E3"
+  },
+  {
+    "id": "26210613-afd2-41d9-8db6-cc38d871e94d",
+    "primary": "#3498DB",
+    "secondary": "#555555",
+    "tertiary": "#2C3E50",
+    "quaternary": "#5DADE2",
+    "background": "#FFFFFF",
+    "sections": "#EAF3FC"
+  },
+  {
+    "id": "69e98e89-c75e-4745-99a9-fc4cf34ae7bb",
+    "primary": "#E67E22",
+    "secondary": "#4F4F4F",
+    "tertiary": "#2D3436",
+    "quaternary": "#F39C12",
+    "background": "#F8F9FA",
+    "sections": "#FEF5E7"
+  },
+  {
+    "id": "aa6cabbf-0ba6-4a70-b267-89aa95dce7a8",
+    "primary": "#1ABC9C",
+    "secondary": "#3E3E3E",
+    "tertiary": "#273746",
+    "quaternary": "#48C9B0",
+    "background": "#ECF0F1",
+    "sections": "#D5F5E3"
+  },
+  {
+    "id": "66d5ae3f-5417-453a-bcb2-cc25ad37b434",
+    "primary": "#34495E",
+    "secondary": "#4D4D4D",
+    "tertiary": "#2C3E50",
+    "quaternary": "#5D6D7E",
+    "background": "#F5F5F5",
+    "sections": "#D6DBDF"
+  },
+  {
+    "id": "f2531d29-c4d3-400f-b0ad-5c6000ce4641",
+    "primary": "#161616",
+    "secondary": "#E0E0E0",
+    "tertiary": "#F0F0F0",
+    "quaternary": "#D0D0D0",
+    "background": "#0E0E0E",
+    "sections": "#1A1A1A"
+  }
+]

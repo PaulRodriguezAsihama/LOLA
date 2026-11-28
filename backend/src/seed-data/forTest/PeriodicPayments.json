@@ -1,0 +1,18 @@
+[
+  {
+    "id": "460e812c-379f-4d8e-8ab1-924282c23067",
+    "campaignId": "7568e6ea-73bb-484a-9c28-06fbd47fc0d1",
+    "startPaymentDate": "2025-03-13T02:11:25Z",
+    "periodNum": 4,
+    "period": "month",
+    "profitability": 20
+  },
+  {
+    "id": "4004de7b-3a8d-4d8e-bd29-3b33913bfa34",
+    "campaignId": "cf0a3b35-ecbe-43ba-9095-925313c20260",
+    "startPaymentDate": "2025-01-05T19:28:52Z",
+    "periodNum": 6,
+    "period": "week",
+    "profitability": 88
+  }
+]

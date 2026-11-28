@@ -1,0 +1,17 @@
+[
+  {
+    "id": "6ae1e8b0-1ecb-47fa-8fa5-5fd006c7ef9e",
+    "companyId": "0129441e-011a-4b5f-8120-a143c2d4e00a",
+    "channelId": "6dfffd0d-3df0-4598-9d46-eb4cae4b9c9c"
+  },
+  {
+    "id": "9b519dd5-b99c-4e88-befe-fda80dafb44a",
+    "companyId": "d754083b-22c9-47f1-a7df-5eaf9849fa63",
+    "channelId": "c8b79b81-09fe-4d7e-bb48-90953d33f667"
+  },
+  {
+    "id": "0e409ade-9bef-4456-80aa-d67935cdc544",
+    "companyId": "d754083b-22c9-47f1-a7df-5eaf9849fa63",
+    "channelId": "a6c38c84-3ed9-45f0-82c0-a90cf8572d86"
+  }
+]

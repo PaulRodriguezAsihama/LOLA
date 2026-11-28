@@ -1,0 +1,142 @@
+[
+  {
+    "id": "a8e4694c-c995-4cf9-a97f-ed16c3b0b043",
+    "companyId": "f2f4e966-fb37-4038-85bc-c1d33fe8095f",
+    "locationId": "f3fd9b1e-9c25-4507-97df-b0ca0c3c0f49"
+  },
+  {
+    "id": "29926923-7eb7-4ca6-92d6-877ea38dd8e6",
+    "companyId": "5778b76c-5d8a-48b6-a893-80e6132da99d",
+    "locationId": "ea7a7b48-3941-43e4-958d-a03fdc65e01a"
+  },
+  {
+    "id": "4f26a82c-3816-4dd9-9e83-d73be424a749",
+    "companyId": "d117960e-16d0-4013-bed7-e35817f12169",
+    "locationId": "7f36126c-e0f6-43de-8655-f862b1f8a99c"
+  },
+  {
+    "id": "3916e514-a63d-4296-a9b4-d81e876e367b",
+    "companyId": "a6c107ed-5730-4331-866e-a655d5fec02a",
+    "locationId": "08f3990e-937a-4581-91a6-c6bb5a28e56c"
+  },
+  {
+    "id": "1c9cdecd-305a-4461-b0b6-5b337e25beda",
+    "companyId": "400ce9b4-ec70-4bd2-9cb8-558e8fd358b1",
+    "locationId": "d631b807-ef61-4b6a-bc36-f70df62afdb6"
+  },
+  {
+    "id": "4359f46a-8ba5-41d6-85ae-3b0f23151ab3",
+    "companyId": "ef9bceda-5386-4e6f-8e00-f69529344b96",
+    "locationId": "755724cb-a870-462e-8f23-b94e025a1ff6"
+  },
+  {
+    "id": "370ea020-fa97-4c3e-8f00-269f782e5b32",
+    "companyId": "9f2aae94-a5ad-47b6-9963-edd5b1fc2c9d",
+    "locationId": "1f7448dd-26b8-43b6-a73f-8f65a4d9470c"
+  },
+  {
+    "id": "d00be042-8702-472c-bb8a-cf92e10ae2ca",
+    "companyId": "b8267ce7-91eb-465f-ac65-718793281910",
+    "locationId": "1633be07-0174-4106-b294-553647af872a"
+  },
+  {
+    "id": "e85bb030-b499-45d7-84b0-e37d43b55151",
+    "companyId": "6ab1a331-4eb1-4eee-ab91-46d8c49c1cff",
+    "locationId": "1814733f-b525-4511-808b-c2309275688c"
+  },
+  {
+    "id": "f86e6424-83b4-4c7b-862e-90b708da054e",
+    "companyId": "d1b47ee7-e264-4a71-8b4e-8c4c68229699",
+    "locationId": "4735b32c-5042-4364-b3f9-898de1fb30a1"
+  },
+  {
+    "id": "051f8768-defc-408f-8a2e-abe06203f236",
+    "companyId": "5301142c-5ecb-4833-83e8-816ad4047363",
+    "locationId": "3b689bae-3c03-4396-94df-6b73f6509e49"
+  },
+  {
+    "id": "e525dc48-af43-485d-8f21-af3b08c9c2e5",
+    "companyId": "a6069a06-3537-458e-939d-5f23154984e5",
+    "locationId": "3ce29741-497b-49ff-ac60-2adae59e08cf"
+  },
+  {
+    "id": "c1f55455-54e0-42af-9f2e-4189ec68784a",
+    "companyId": "0c17664f-4d75-42da-a047-c3cbde45baf1",
+    "locationId": "8a1febc6-5e9c-4a20-9ed9-8bd7de4ce1da"
+  },
+  {
+    "id": "91f537dc-ec9d-442a-ae32-7d05e2f1f0a7",
+    "companyId": "9fe858b7-547e-4168-aa5f-782ed0369455",
+    "locationId": "d67ec990-08dd-443c-9e5f-075a6ba7ff3d"
+  },
+  {
+    "id": "74fc24f6-9f50-4177-8016-7c8c38250d25",
+    "companyId": "f81cb4b1-82f6-49e1-ae78-df29c4e93a52",
+    "locationId": "cd24800e-c296-4a8d-9a52-5d37ae63caec"
+  },
+  {
+    "id": "2f0b7b7a-30c8-44a5-8090-fc711e3c005a",
+    "companyId": "ffc2f7db-8f07-4077-8044-26835ac6284b",
+    "locationId": "32b058c9-fee1-43cc-8bf0-7d58b5ab19f4"
+  },
+  {
+    "id": "d57429ba-3af9-4254-bec4-7ff3a4ff4a7b",
+    "companyId": "5de09bb0-3e6b-45c7-9cd5-9c58ec70189c",
+    "locationId": "f713f1db-271c-401d-a99d-150886c8cac1"
+  },
+  {
+    "id": "27b12b67-417b-4fc2-957d-926f3dbb6647",
+    "companyId": "8c812ee3-98c0-402e-8d8a-96ed20234491",
+    "locationId": "14687f32-79ec-4f3e-83c2-20781043a9a9"
+  },
+  {
+    "id": "336f2b7f-a587-4edd-a0e9-ba4e0cf9fec7",
+    "companyId": "3185af81-2379-4b8d-8164-499020ba95e0",
+    "locationId": "71256434-d43c-4fbc-a122-8d486a3cd4c4"
+  },
+  {
+    "id": "394d60cf-f701-4438-a7b5-9b723ac8e629",
+    "companyId": "e8f51ef1-2369-4fc1-8986-4643aa62c4bb",
+    "locationId": "fafbe528-5cf9-4e1e-a608-650e8ec6618a"
+  },
+  {
+    "id": "51457042-7e3e-4c48-9d7e-71997267abbb",
+    "companyId": "85bfd267-91eb-46b2-af45-ce196800e145",
+    "locationId": "6807a834-dde9-43de-a149-9d23638920e3"
+  },
+  {
+    "id": "93f23654-afd5-4b27-b424-38825a44a30a",
+    "companyId": "de3fde11-7fd3-4630-9916-f8a326fd636c",
+    "locationId": "00b605e4-eba2-48b0-843d-e9eebc3091d9"
+  },
+  {
+    "id": "3a9c28f1-e0ab-4803-93f5-04fb291f1c4d",
+    "companyId": "61647c8d-accf-42e3-882a-7a79cc2766b5",
+    "locationId": "ac5f5500-b019-4938-90d0-532930a3823a"
+  },
+  {
+    "id": "e4bf1d37-3c49-44dc-ab23-cf0ff76352d8",
+    "companyId": "32b00730-9d2f-45ba-a520-12cef0e39deb",
+    "locationId": "017c4c4f-b7d8-4119-bad0-08822d9d7e56"
+  },
+  {
+    "id": "b8af7b34-ad1d-45e6-a5fe-bb3c69b817e5",
+    "companyId": "545577df-505c-42da-838d-49b815d8c2eb",
+    "locationId": "55099841-5405-42c6-967e-12c2c989fc19"
+  },
+  {
+    "id": "045169ac-edec-4db8-8368-b23010269b63",
+    "companyId": "ee60fc2b-106d-4897-bd9b-068243d3d81d",
+    "locationId": "680d380c-799d-466d-b2f5-f3db2576dae1"
+  },
+  {
+    "id": "961a95ed-18ce-42e0-b9ec-62c046956015",
+    "companyId": "aa677d51-2b7e-4f20-960e-3b5f2d0640c8",
+    "locationId": "2692706f-99da-4f31-978c-2e9a32aef522"
+  },
+  {
+    "id": "d4c8a9c1-bcbb-49d7-9220-873d17ea8ea2",
+    "companyId": "ccc4a63e-0525-42b0-a8ba-b873746f800f",
+    "locationId": "602aac9b-2fcb-4e7d-bace-850c81a6ba48"
+  }
+]

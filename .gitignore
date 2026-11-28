@@ -1,0 +1,52 @@
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.docker/
+*.log
+
+# Environment
+.env
+.env.*
+*.local
+# Exception: track default env template for Docker
+!.env.docker
+# Exception: track env templates for web/admin
+!.env.example
+
+# Misc
+*.bak
+*.tmp
+vault/*.txt
+
+# Kilo AI tooling
+.kilo/
+
+# Anchor/Rust build artifacts
+solana/target/
+solana/.anchor/
+solana/test-ledger/
+
+# Test artifacts
+admin/e2e/test-results/
+admin/test-results/
+
+# Node
+node_modules/
+.next/
+dist/
+*.tsbuildinfo
+
+# Local build artifacts and tooling cache
+/builds/
+/cache/
+
+/backend/.local-files/

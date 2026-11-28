@@ -1,0 +1,101 @@
+{
+  "name": "cattletoken-backend",
+  "version": "0.0.1",
+  "description": "CattleToken backend",
+  "keywords": [
+    "loopback-application",
+    "loopback"
+  ],
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "engines": {
+    "node": "18 || 20 || 22"
+  },
+  "scripts": {
+    "build": "lb-tsc",
+    "build:watch": "lb-tsc --watch",
+    "dev": "nodemon --exec ts-node -r dotenv/config src/index.ts",
+    "lint": "npm run eslint && npm run prettier:check",
+    "lint:fix": "npm run eslint:fix && npm run prettier:fix",
+    "prettier:cli": "lb-prettier \"**/*.ts\" \"**/*.js\"",
+    "prettier:check": "npm run prettier:cli -- -l",
+    "prettier:fix": "npm run prettier:cli -- --write",
+    "eslint": "lb-eslint --report-unused-disable-directives .",
+    "eslint:fix": "yarn run eslint --fix",
+    "pretest": "yarn run rebuild",
+    "test:ci": "lb-mocha --allow-console-logs \"dist/__tests__/\" --timeout 15000",
+    "test:file": "yarn run rebuild && lb-mocha --allow-console-logs \"dist/__tests__/acceptance/user.acceptance.js\" --timeout 15000",
+    "posttest": "yarn run lint",
+    "test:dev": "lb-mocha --allow-console-logs dist/__tests__/**/*.js && yarn run posttest",
+    "docker:build": "docker build -t cattletoken-backend .",
+    "docker:run": "docker run -p 3000:3000 -d cattletoken-backend",
+    "premigrate": "npm run build",
+    "migrate": "node ./dist/migrate",
+    "preopenapi-spec": "npm run build",
+    "openapi-spec": "node ./dist/openapi-spec",
+    "prestart": "npm run rebuild",
+    "start": "node -r source-map-support/register .",
+    "clean": "lb-clean dist *.tsbuildinfo .eslintcache",
+    "rebuild": "npm run clean && npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "author": "Paul Rodriguez <paul.rodriguez.asihama@gmail.com>",
+  "license": "MIT",
+  "files": [
+    "README.md",
+    "dist",
+    "src",
+    "!*/__tests__"
+  ],
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.30.1",
+    "@loopback/authentication": "^11.0.8",
+    "@loopback/authentication-jwt": "^0.15.8",
+    "@loopback/authorization": "^0.15.8",
+    "@loopback/boot": "^7.0.8",
+    "@loopback/core": "^6.1.5",
+    "@loopback/repository": "^7.0.8",
+    "@loopback/rest": "^14.0.8",
+    "@loopback/rest-explorer": "^7.0.8",
+    "@loopback/service-proxy": "^7.0.8",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.95.3",
+    "@types/nodemailer": "^8.0.2",
+    "ajv": "^8.17.1",
+    "ajv-errors": "^3.0.0",
+    "ajv-formats": "^3.0.1",
+    "bcryptjs": "^2.4.3",
+    "bs58": "^6.0.0",
+    "cron": "^3.2.1",
+    "dotenv": "^16.4.5",
+    "google-auth-library": "^11.0.2",
+    "jsdom": "^26.0.0",
+    "loopback-connector-postgresql": "^7.1.7",
+    "moment": "^2.30.1",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^10.6.1",
+    "sanitize-html": "^2.14.0",
+    "tslib": "^2.0.0",
+    "tweetnacl": "^1.0.3"
+  },
+  "devDependencies": {
+    "@loopback/build": "^11.0.7",
+    "@loopback/eslint-config": "^15.0.4",
+    "@loopback/testlab": "^7.0.7",
+    "@types/jsdom": "^21.1.7",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^16.18.119",
+    "@types/sanitize-html": "^2.13.0",
+    "eslint": "^8.57.0",
+    "nodemon": "^3.1.0",
+    "source-map-support": "^0.5.21",
+    "ts-node": "^10.9.2",
+    "typescript": "5.1"
+  },
+  "resolutions": {
+    "string-width": "4.2.3"
+  }
+}

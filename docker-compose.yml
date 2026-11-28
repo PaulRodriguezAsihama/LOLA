@@ -1,0 +1,62 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cattletoken-postgres
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASS:-postgres123}
+      POSTGRES_DB: ${DB_NAME:-potosi}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-potosi}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: deploy
+    container_name: cattletoken-backend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5011:5011"
+    volumes:
+      - backend_files:/home/node/app/.local-files
+    env_file:
+      - ./backend/.env.docker
+      - path: ./backend/.env.docker.secrets
+        required: false
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASS: ${DB_PASS:-postgres123}
+      DB_NAME: ${DB_NAME:-potosi}
+      PORT: "5011"
+      HOST: "0.0.0.0"
+      SEED_LOCAL_COUNTRIES: "true"
+      LOCAL_STORAGE_DIR: /home/node/app/.local-files
+    command: >
+      sh -c "node dist/migrate && node dist/index.js"
+
+  mailpit:
+    image: axllent/mailpit:v1.27.4
+    ports:
+      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:1025:1025"
+
+volumes:
+  pgdata:
+  backend_files:

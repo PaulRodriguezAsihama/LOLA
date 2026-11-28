@@ -1,0 +1,42 @@
+[
+  {
+    "id": "61d062c4-00d2-45a7-8ddf-286e9ef698dc",
+    "name": "Inter"
+  },
+  {
+    "id": "e3b16f43-6d9f-4ac1-91b1-4098c0ae68f7",
+    "name": "Roboto"
+  },
+  {
+    "id": "42334940-e623-4b83-ac93-296cf7805c74",
+    "name": "Poppins"
+  },
+  {
+    "id": "d5129a8a-2a46-4151-9a92-b9defd43ea04",
+    "name": "Lato"
+  },
+  {
+    "id": "58ea5116-74c4-46e4-9ef7-e3671d9c6e0e",
+    "name": "Nunito"
+  },
+  {
+    "id": "5c24a9d0-63c6-4f13-ba18-ca48e88b29ce",
+    "name": "Montserrat"
+  },
+  {
+    "id": "9273d8bf-c126-4ab8-839c-01b860530fe0",
+    "name": "Open Sans"
+  },
+  {
+    "id": "9c66b8b6-bbe5-4d17-a251-6f17b388086e",
+    "name": "Source Sans Pro"
+  },
+  {
+    "id": "288e009b-cf37-4411-8069-80193c0755a3",
+    "name": "Ubuntu"
+  },
+  {
+    "id": "b8e55196-f579-45f5-99c4-77b2a5401500",
+    "name": "Comic Sans MS"
+  }
+]

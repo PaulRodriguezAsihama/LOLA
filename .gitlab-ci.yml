@@ -1,0 +1,94 @@
+# GitLab CI/CD: Build, deploy y test del contrato en Solana devnet
+# Runner local con executor shell (sin Docker)
+
+stages:
+  - build
+  - deploy
+  - initialize
+  - setup
+  - test
+
+variables:
+  SOLANA_RPC_URL: "https://api.devnet.solana.com"
+  PROGRAM_ID: "BahSaXBBax99awaWDW9TibDLMUf9xwVU3rPpRmg7uFsR"
+  CARGO_TERM_COLOR: always
+
+default:
+  tags:
+    - shell
+  timeout: 30 minutes
+
+# Cache de dependencias Rust y target SBF, y node_modules del backend
+cache:
+  key: "$CI_PROJECT_ID-$CI_COMMIT_REF_SLUG"
+  paths:
+    - /home/paul/.cargo/registry
+    - /home/paul/.cargo/git
+    - solana/target
+    - backend/node_modules
+
+before_script:
+  - export PATH="/home/paul/.local/share/solana/install/active_release/bin:/home/paul/.cargo/bin:/home/paul/.nvm/versions/node/v22.19.0/bin:$PATH"
+  - solana --version
+  - cargo --version
+  - node --version
+  - npm install -g bs58 2>/dev/null || true
+
+build_contract:
+  stage: build
+  only:
+    - branches
+  script:
+    - cd solana
+    - cargo build-sbf
+  artifacts:
+    paths:
+      - solana/target/deploy/cattle_platform.so
+    expire_in: 1 week
+
+deploy_devnet:
+  stage: deploy
+  only:
+    - master
+    - main
+  dependencies:
+    - build_contract
+  script:
+    - mkdir -p ~/.config/solana
+    - node -e "const bs58=require('bs58').default;const fs=require('fs');const k=bs58.decode(process.env.SOLANA_AUTHORITY_SECRET_KEY);fs.writeFileSync(process.env.HOME+'/.config/solana/id.json',JSON.stringify(Array.from(k)))"
+    - node -e "const bs58=require('bs58').default;const fs=require('fs');const k=bs58.decode(process.env.SOLANA_PROGRAM_KEYPAIR);fs.writeFileSync('/tmp/program_keypair.json',JSON.stringify(Array.from(k)))"
+    - cd solana
+    - solana program deploy --url devnet --program-id /tmp/program_keypair.json --upgrade-authority ~/.config/solana/id.json --keypair ~/.config/solana/id.json --max-len 800000 target/deploy/cattle_platform.so
+
+initialize_platform:
+  stage: initialize
+  only:
+    - master
+    - main
+  script:
+    - cd backend
+    - npm ci
+    - npm run build
+    - SOLANA_PROGRAM_ID=$PROGRAM_ID node dist/solana/initialize-platform.js
+
+setup_policy_and_template:
+  stage: setup
+  only:
+    - master
+    - main
+  script:
+    - cd backend
+    - npm ci
+    - npm run build
+    - SOLANA_PROGRAM_ID=$PROGRAM_ID node dist/solana/setup-policy-and-template.js
+
+e2e_test:
+  stage: test
+  only:
+    - master
+    - main
+  script:
+    - cd backend
+    - npm ci
+    - npm run build
+    - SOLANA_PROGRAM_ID=$PROGRAM_ID node dist/solana/test-invest-devnet.js

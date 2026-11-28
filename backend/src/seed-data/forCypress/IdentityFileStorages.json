@@ -1,0 +1,29 @@
+[
+  {
+    "originalName": "backDocumentExample.png",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 1482,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/png",
+    "fileType": "image",
+    "tag": "back-document"
+  },
+  {
+    "originalName": "frontDocumentExample.png",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 1499,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/png",
+    "fileType": "image",
+    "tag": "front-document"
+  },
+  {
+    "originalName": "selfieExample.png",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 1094,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/png",
+    "fileType": "image",
+    "tag": "selfie"
+  }
+]

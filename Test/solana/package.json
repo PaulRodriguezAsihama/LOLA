@@ -1,0 +1,19 @@
+{
+  "name": "cattletoken-solana-tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test:mocks": "mocha --require ts-node/register 'mocks/**/*.test.ts' --timeout 30000",
+    "test:integration": "anchor test --provider.cluster local --skip-local-validator",
+    "test": "npm run test:mocks"
+  },
+  "devDependencies": {
+    "@solana/web3.js": "^1.95.3",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.14.12",
+    "mocha": "^10.4.0",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.2.2"
+  }
+}

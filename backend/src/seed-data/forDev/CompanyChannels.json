@@ -1,0 +1,282 @@
+[
+  {
+    "id": "4a1ecf58-16f0-425a-9847-83935977f15e",
+    "companyId": "f2f4e966-fb37-4038-85bc-c1d33fe8095f",
+    "channelId": "e69b1cfc-645d-4d82-8b5c-a01e9f493449"
+  },
+  {
+    "id": "73444b5a-3553-4a9f-9848-8b64b6dadd6e",
+    "companyId": "5778b76c-5d8a-48b6-a893-80e6132da99d",
+    "channelId": "1ef839d3-a8c8-4691-8d99-53541d2071f1"
+  },
+  {
+    "id": "95a251a7-d05d-4851-bd3f-1a4e5d417ba2",
+    "companyId": "d117960e-16d0-4013-bed7-e35817f12169",
+    "channelId": "8eb6642c-6e00-42df-aece-f1a61719d952"
+  },
+  {
+    "id": "869e2d8c-1ec6-4219-b77a-c2d9b0bf45d2",
+    "companyId": "a6c107ed-5730-4331-866e-a655d5fec02a",
+    "channelId": "35b67180-a4bf-42b4-97aa-cc852eb9f6eb"
+  },
+  {
+    "id": "35893c6f-d663-4f98-876c-f1b88de50481",
+    "companyId": "400ce9b4-ec70-4bd2-9cb8-558e8fd358b1",
+    "channelId": "dee5c348-70b4-4639-8696-042430010b0a"
+  },
+  {
+    "id": "d36091d4-cde1-4af0-ada6-bc4a4693a65e",
+    "companyId": "ef9bceda-5386-4e6f-8e00-f69529344b96",
+    "channelId": "1101a715-2106-43e5-8faf-5b6e89c57d4b"
+  },
+  {
+    "id": "0d283772-a27e-4f80-86d6-0f70ad0c47be",
+    "companyId": "9f2aae94-a5ad-47b6-9963-edd5b1fc2c9d",
+    "channelId": "a54c9e42-d995-40fb-ba40-0dd5120329f1"
+  },
+  {
+    "id": "9a7c5b7d-7961-4450-9d28-b02e100ba4fd",
+    "companyId": "b8267ce7-91eb-465f-ac65-718793281910",
+    "channelId": "420246ed-a695-41fb-87a2-5b47c3b6cb15"
+  },
+  {
+    "id": "390a3f5b-aa3c-4238-b70e-7c6abc1443d5",
+    "companyId": "6ab1a331-4eb1-4eee-ab91-46d8c49c1cff",
+    "channelId": "43e9ca94-eaea-4203-926e-1071284e11a4"
+  },
+  {
+    "id": "8e2d4146-d8a5-46a5-90bb-e035fdd401b2",
+    "companyId": "d1b47ee7-e264-4a71-8b4e-8c4c68229699",
+    "channelId": "43abb9f2-b139-441f-ad64-a106930e9af4"
+  },
+  {
+    "id": "ddb90570-6928-4100-a4a3-bc1103f6e81e",
+    "companyId": "5301142c-5ecb-4833-83e8-816ad4047363",
+    "channelId": "164bffcf-9589-4b29-b89e-767eb50df5b2"
+  },
+  {
+    "id": "d578f5f1-534d-4e5c-a1a3-77c1915967dd",
+    "companyId": "a6069a06-3537-458e-939d-5f23154984e5",
+    "channelId": "375bfc5c-84c1-4d76-ab8b-78deed56afdc"
+  },
+  {
+    "id": "a9fdc436-e5fd-4816-94cf-9ae2b85a3f1a",
+    "companyId": "0c17664f-4d75-42da-a047-c3cbde45baf1",
+    "channelId": "6f5d9ccd-70a7-450a-a348-24156af73b70"
+  },
+  {
+    "id": "8ab32912-d796-4a30-8c5b-7fc0a47fb3e7",
+    "companyId": "9fe858b7-547e-4168-aa5f-782ed0369455",
+    "channelId": "dfb6fd8d-e509-409b-9f2a-bdf3edcafd28"
+  },
+  {
+    "id": "c391620e-5fb0-4e08-a312-d73ee7b3051a",
+    "companyId": "f81cb4b1-82f6-49e1-ae78-df29c4e93a52",
+    "channelId": "c30ea145-9832-4de4-af37-4232803150f5"
+  },
+  {
+    "id": "b7267c6d-96c3-44e6-b5e1-51db93e2fd2c",
+    "companyId": "ffc2f7db-8f07-4077-8044-26835ac6284b",
+    "channelId": "328b0b43-6b5f-4f4b-aaf2-16d8aef9fe5d"
+  },
+  {
+    "id": "d9aa4e3f-148a-46a8-a7dd-ed934cfbb8f1",
+    "companyId": "5de09bb0-3e6b-45c7-9cd5-9c58ec70189c",
+    "channelId": "1c5fe34b-0ab8-40ba-9285-abb015e99f1a"
+  },
+  {
+    "id": "9310ed4f-6713-4a39-acef-4ef1fb098c38",
+    "companyId": "8c812ee3-98c0-402e-8d8a-96ed20234491",
+    "channelId": "dc24ed09-8804-4638-b3a2-fa76f615310c"
+  },
+  {
+    "id": "a8b75b10-8e72-4b98-b23a-e33e391ab4a7",
+    "companyId": "3185af81-2379-4b8d-8164-499020ba95e0",
+    "channelId": "bbe87d09-96a1-4813-ae91-33d828cff679"
+  },
+  {
+    "id": "7738b72a-e712-4e7a-8425-1a372fb47aab",
+    "companyId": "e8f51ef1-2369-4fc1-8986-4643aa62c4bb",
+    "channelId": "a271e1b2-50ef-45e7-9684-c8792043483e"
+  },
+  {
+    "id": "5ed59d0c-e113-492d-be48-3702a8f70c8e",
+    "companyId": "85bfd267-91eb-46b2-af45-ce196800e145",
+    "channelId": "f8d6e32c-83f5-4e00-a3e7-3c6694488003"
+  },
+  {
+    "id": "632bab0d-092c-4f34-9ea1-fb2779d5993c",
+    "companyId": "de3fde11-7fd3-4630-9916-f8a326fd636c",
+    "channelId": "05975bfe-4c26-4b0f-90f1-59f8c18f8688"
+  },
+  {
+    "id": "be5b9dc4-f01e-4a0e-81b8-5cdc4f1674f3",
+    "companyId": "61647c8d-accf-42e3-882a-7a79cc2766b5",
+    "channelId": "45e729b5-6f12-4a2d-974c-6c543d1da107"
+  },
+  {
+    "id": "01d109a3-6c47-4232-9ff5-18e121d33dc8",
+    "companyId": "32b00730-9d2f-45ba-a520-12cef0e39deb",
+    "channelId": "693986d6-ff9a-45dc-ba31-ad0c67378a85"
+  },
+  {
+    "id": "d69d3644-4325-4f70-b9c5-a6d35e79f63b",
+    "companyId": "545577df-505c-42da-838d-49b815d8c2eb",
+    "channelId": "aac07c4c-f5ee-44e3-b72d-ff3576c8ba9e"
+  },
+  {
+    "id": "1411459a-c1fe-4086-bcf7-30861470d4b4",
+    "companyId": "ee60fc2b-106d-4897-bd9b-068243d3d81d",
+    "channelId": "2fab2ac6-fb70-4547-a993-475c046ba81f"
+  },
+  {
+    "id": "b7cf48de-9cf8-4bd5-8ee7-502d9bb6163e",
+    "companyId": "aa677d51-2b7e-4f20-960e-3b5f2d0640c8",
+    "channelId": "70b94db6-f6e5-42b7-8261-36a745918b78"
+  },
+  {
+    "id": "3a1a0337-88ba-4af2-9d4b-bdb7b908e006",
+    "companyId": "ccc4a63e-0525-42b0-a8ba-b873746f800f",
+    "channelId": "497e58bd-dd98-49b2-90d4-3b420e550c5a"
+  },
+  {
+    "id": "bc471cf4-0080-42e6-91ea-74ba4c8d9c17",
+    "companyId": "f2f4e966-fb37-4038-85bc-c1d33fe8095f",
+    "channelId": "91e39a20-bfab-4e0e-8f61-a196fe5c2239"
+  },
+  {
+    "id": "0f7bc239-5fd0-4f26-9290-4bc9125a1f15",
+    "companyId": "5778b76c-5d8a-48b6-a893-80e6132da99d",
+    "channelId": "19b37e4c-aae8-40b7-8726-4d12af101ce2"
+  },
+  {
+    "id": "84a8e2d5-bf15-4f86-8b42-6d8652e37d13",
+    "companyId": "d117960e-16d0-4013-bed7-e35817f12169",
+    "channelId": "6307ca21-eed1-41ab-9149-cd8b2714e197"
+  },
+  {
+    "id": "842ad466-8f7b-4fb1-9b51-9844e82a629b",
+    "companyId": "a6c107ed-5730-4331-866e-a655d5fec02a",
+    "channelId": "b364b188-f10f-4b63-820c-cc4191292957"
+  },
+  {
+    "id": "bab4533d-2282-4780-89f6-6c1729435a79",
+    "companyId": "400ce9b4-ec70-4bd2-9cb8-558e8fd358b1",
+    "channelId": "39fc9ad9-773e-4263-b51b-0ca31a507651"
+  },
+  {
+    "id": "3871de96-8b60-4e96-be50-8f4c9abcc53f",
+    "companyId": "ef9bceda-5386-4e6f-8e00-f69529344b96",
+    "channelId": "bc8d623e-d68b-46a8-ab3a-0026ea1b3acb"
+  },
+  {
+    "id": "e255a770-5f08-4c31-b02c-a43a224c9e37",
+    "companyId": "9f2aae94-a5ad-47b6-9963-edd5b1fc2c9d",
+    "channelId": "ed4c4378-bedd-4c14-86d5-3e29060d1e04"
+  },
+  {
+    "id": "492fd5d6-d221-439e-8bbb-1d4eeb2212da",
+    "companyId": "b8267ce7-91eb-465f-ac65-718793281910",
+    "channelId": "844ed089-eb14-4e75-a5ec-e9940ec04c60"
+  },
+  {
+    "id": "595445b5-742e-4955-ac88-7b368566c78c",
+    "companyId": "6ab1a331-4eb1-4eee-ab91-46d8c49c1cff",
+    "channelId": "4529b95f-6f4e-4a11-aefb-03dd0927cf01"
+  },
+  {
+    "id": "e7527574-89da-4cd7-b807-7492316e11a0",
+    "companyId": "d1b47ee7-e264-4a71-8b4e-8c4c68229699",
+    "channelId": "2d0d8223-71a2-4eb5-92a5-a745c3a916c9"
+  },
+  {
+    "id": "27253d22-00e4-43c9-834b-253106927b0f",
+    "companyId": "5301142c-5ecb-4833-83e8-816ad4047363",
+    "channelId": "cf7d1d4e-6858-4ee7-8af2-260ad7345c15"
+  },
+  {
+    "id": "37bbc305-4c6c-49e8-8dfc-c4912f76b617",
+    "companyId": "a6069a06-3537-458e-939d-5f23154984e5",
+    "channelId": "7bb80650-7fe5-465a-9839-cb5ee7fafe73"
+  },
+  {
+    "id": "f4018201-29a0-451b-b825-1677267a5f73",
+    "companyId": "0c17664f-4d75-42da-a047-c3cbde45baf1",
+    "channelId": "adda059f-6e84-454c-aa21-db8d8c361e04"
+  },
+  {
+    "id": "0f797641-995f-4daf-b8e8-214fe7e99889",
+    "companyId": "9fe858b7-547e-4168-aa5f-782ed0369455",
+    "channelId": "bb2b3328-ece2-431b-9858-f1ce525d05dd"
+  },
+  {
+    "id": "5cb454fd-cb77-4354-ac3c-cdb0466a0cc4",
+    "companyId": "f81cb4b1-82f6-49e1-ae78-df29c4e93a52",
+    "channelId": "ad96af6e-f352-49e1-a5f2-8ee24e5f85b7"
+  },
+  {
+    "id": "bc89cc59-c9cd-4b43-99bd-31114f989045",
+    "companyId": "ffc2f7db-8f07-4077-8044-26835ac6284b",
+    "channelId": "7fa9aa49-a3f7-4e38-8bee-bdb2c1279845"
+  },
+  {
+    "id": "8135a544-e74a-4a1c-be96-462aa1c9a43c",
+    "companyId": "5de09bb0-3e6b-45c7-9cd5-9c58ec70189c",
+    "channelId": "2276458e-875c-4fea-b297-8cf95f1b5b1c"
+  },
+  {
+    "id": "2d2bf612-1708-4b14-b246-0e2a464a3af6",
+    "companyId": "8c812ee3-98c0-402e-8d8a-96ed20234491",
+    "channelId": "34919629-a38a-4891-92a0-9caf78bdf0b4"
+  },
+  {
+    "id": "bc29fe94-3c9e-4d0e-a58b-9f0097772379",
+    "companyId": "3185af81-2379-4b8d-8164-499020ba95e0",
+    "channelId": "a25b6115-0a1f-43e3-ab8e-234c4d6f9eb1"
+  },
+  {
+    "id": "775ba887-3c60-428b-8cf8-9811a49c56f7",
+    "companyId": "e8f51ef1-2369-4fc1-8986-4643aa62c4bb",
+    "channelId": "b620f1b3-1f6e-4717-9a57-2dcefa46d78b"
+  },
+  {
+    "id": "09e21cd3-2c17-43fa-95ab-9bf7b3253307",
+    "companyId": "85bfd267-91eb-46b2-af45-ce196800e145",
+    "channelId": "c3b1d1cb-afba-4f1d-a506-43f81fab618d"
+  },
+  {
+    "id": "bc7aa476-9191-4d28-af17-4d652c21623d",
+    "companyId": "de3fde11-7fd3-4630-9916-f8a326fd636c",
+    "channelId": "c9b655aa-e98a-4503-991c-712593a2c5db"
+  },
+  {
+    "id": "5185c4ff-35d3-47c7-99c8-3a3c40be9170",
+    "companyId": "61647c8d-accf-42e3-882a-7a79cc2766b5",
+    "channelId": "609d17fd-f969-4869-8f0b-b2cd60c7a6aa"
+  },
+  {
+    "id": "b1b24fac-cc31-4baa-bfb5-c8c2fa1cb982",
+    "companyId": "32b00730-9d2f-45ba-a520-12cef0e39deb",
+    "channelId": "0a186ebc-95f3-4661-b98d-59c95b998f88"
+  },
+  {
+    "id": "784ab800-7ad5-4f9f-8d24-913485b8beef",
+    "companyId": "545577df-505c-42da-838d-49b815d8c2eb",
+    "channelId": "7cf16e6f-b6e1-4968-a09e-28b9b67f0135"
+  },
+  {
+    "id": "99fe7b89-b9f8-44fc-9678-4c4957d70c7e",
+    "companyId": "ee60fc2b-106d-4897-bd9b-068243d3d81d",
+    "channelId": "c020c669-84ad-423d-8569-daed0b149717"
+  },
+  {
+    "id": "aedb2eb7-4b78-4951-b72c-eb7731cfe04c",
+    "companyId": "aa677d51-2b7e-4f20-960e-3b5f2d0640c8",
+    "channelId": "56b5eeee-af15-48e9-84ae-aa2cb2433f19"
+  },
+  {
+    "id": "a0d8d40b-ce88-4724-8d52-2d1997d1d8c5",
+    "companyId": "ccc4a63e-0525-42b0-a8ba-b873746f800f",
+    "channelId": "545a0539-da0b-4a8a-8dd6-6a799c56c429"
+  }
+]

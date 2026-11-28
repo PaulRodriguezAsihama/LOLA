@@ -1,0 +1,202 @@
+[
+  {
+    "id": "6ee43e72-6a33-48b0-b4a2-f1a3efdb2935",
+    "originalName": "newsHeader.jpg",
+    "key": "21be7694-5c1d-4b5c-b5a5-bec68b1bf625.jpg",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 49300,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/jpeg",
+    "fileType": "image"
+  },
+  {
+    "id": "24f8287b-eea4-401c-bfa6-ff879f44bc6a",
+    "originalName": "newsHeader.jpg",
+    "key": "25340085-783c-407b-8305-4a0458e09d97.jpg",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 49300,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/jpeg",
+    "fileType": "image"
+  },
+  {
+    "id": "56ed984d-b0a0-4a17-8f1e-f9828e3e9fe7",
+    "originalName": "newsHeader.jpg",
+    "key": "2017d840-dffe-48f6-9bf3-c4a9299caffb.jpg",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 49300,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/jpeg",
+    "fileType": "image"
+  },
+  {
+    "id": "8713e8c2-b4dd-47fa-98cd-edc9820d1656",
+    "originalName": "newsHeader.jpg",
+    "key": "306b8c37-7f44-4abf-80a4-f0aac720f82c.jpg",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 49300,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/jpeg",
+    "fileType": "image"
+  },
+  {
+    "id": "2a9a5764-9e2f-4e42-b932-0ff9a94a15c1",
+    "originalName": "newsHeader.jpg",
+    "key": "e27cf22f-f800-4694-be6e-3ea9e1642943.jpg",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 49300,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/jpeg",
+    "fileType": "image"
+  },
+  {
+    "id": "0f768336-1b96-445f-a0f0-c71d06ce4070",
+    "originalName": "newsHeader.jpg",
+    "key": "a19f2c74-b000-4795-bdda-1efe89d489d5.jpg",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 49300,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/jpeg",
+    "fileType": "image"
+  },
+  {
+    "id": "caf213ac-1d33-444f-8cdb-5028227f2441",
+    "originalName": "newsHeader.jpg",
+    "key": "4decae7b-a6fc-4b8f-b3ab-0b0507f06c14.jpg",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 49300,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/jpeg",
+    "fileType": "image"
+  },
+  {
+    "id": "377b2e07-43ba-4629-8d84-94379864cb58",
+    "originalName": "newsHeader.jpg",
+    "key": "6eb6c9ce-1fbb-4f8a-a0a1-75c4afdd07c4.jpg",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 49300,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/jpeg",
+    "fileType": "image"
+  },
+  {
+    "id": "21e1fa04-c3e2-4c6f-8f4e-cb5ed6940ddc",
+    "originalName": "newsHeader.jpg",
+    "key": "f24e5f28-599d-4d5a-b456-054b10c380f7.jpg",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 49300,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/jpeg",
+    "fileType": "image"
+  },
+  {
+    "id": "0a97de19-3073-43c8-a22b-be8dc021c87f",
+    "originalName": "newsHeader.jpg",
+    "key": "01e49ba0-d512-46d7-a360-f18ca7d22568.jpg",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 49300,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/jpeg",
+    "fileType": "image"
+  },
+  {
+    "id": "8d65c569-afb2-46fc-9732-effd0b7c20f0",
+    "originalName": "newsHeader.jpg",
+    "key": "67ec45df-f00a-49fb-8ea5-dc87d4adf4ec.jpg",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 49300,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/jpeg",
+    "fileType": "image"
+  },
+  {
+    "id": "ad12f223-ba17-4171-8f58-31347cff61ff",
+    "originalName": "newsHeader.jpg",
+    "key": "0f40b8f5-c86b-4455-9679-5abf125aeb19.jpg",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 49300,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/jpeg",
+    "fileType": "image"
+  },
+  {
+    "id": "27617ec8-d8cc-4cff-bd8f-1a4cf9b9e174",
+    "originalName": "newsHeader.jpg",
+    "key": "3fce2c44-1d40-4df8-b847-51cfcb25bc53.jpg",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 49300,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/jpeg",
+    "fileType": "image"
+  },
+  {
+    "id": "afea863b-4bdb-4281-bbbc-fbd640dea30b",
+    "originalName": "newsHeader.jpg",
+    "key": "f696d4cf-f4aa-46c4-92d1-27e99fba2d83.jpg",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 49300,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/jpeg",
+    "fileType": "image"
+  },
+  {
+    "id": "45e4eb51-e4a4-4262-9127-c2e8f9884ea7",
+    "originalName": "newsHeader.jpg",
+    "key": "d357d3e5-b851-4ba1-9243-14a3c72ca9c2.jpg",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 49300,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/jpeg",
+    "fileType": "image"
+  },
+  {
+    "id": "0cdeedba-c0b7-479d-bac4-f3b316dd4071",
+    "originalName": "newsHeader.jpg",
+    "key": "513acf16-344e-4d34-89b0-294724d869d2.jpg",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 49300,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/jpeg",
+    "fileType": "image"
+  },
+  {
+    "id": "b09b96eb-f0e1-472a-a575-10ed7daddefe",
+    "originalName": "newsHeader.jpg",
+    "key": "1d6d244f-b7a4-45d0-90a8-ffd9bbaf9c45.jpg",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 49300,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/jpeg",
+    "fileType": "image"
+  },
+  {
+    "id": "d1e84191-6b2c-486e-a754-b1370f2fdf40",
+    "originalName": "newsHeader.jpg",
+    "key": "caa87897-6ea8-4d0b-991e-6a5f0eb1deb7.jpg",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 49300,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/jpeg",
+    "fileType": "image"
+  },
+  {
+    "id": "6ad610f6-6c9e-4052-aef6-9ae8f699478c",
+    "originalName": "newsHeader.jpg",
+    "key": "eb419c3c-8618-4bd4-a569-ca79e217b6e6.jpg",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 49300,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/jpeg",
+    "fileType": "image"
+  },
+  {
+    "id": "fca52087-7362-4c5e-b443-532ccf8aebf9",
+    "originalName": "newsHeader.jpg",
+    "key": "ed075930-8bd7-4f40-9ecb-a2ab2a0939e8.jpg",
+    "linkFile": "http://localhost:5011/sample-file.svg",
+    "size": 49300,
+    "bucket": "potosiminter-bucket",
+    "mimeType": "image/jpeg",
+    "fileType": "image"
+  }
+]

@@ -1,0 +1,322 @@
+{
+  "fileStorages": [
+    {
+      "id": "61185abb-9e98-4737-8d97-6ab8be3a46fb",
+      "originalName": "aboutUsImage.png",
+      "key": "047a6da5-e400-49b7-b226-c20d3f0ed58b.png",
+      "linkFile": "http://localhost:5011/sample-file.svg",
+      "size": 49300,
+      "bucket": "potosiminter-bucket",
+      "mimeType": "image/png",
+      "fileType": "image"
+    },
+    {
+      "id": "b62f666e-3fae-4952-9eee-89b3b10e1a16",
+      "originalName": "contactsImage.jpg",
+      "key": "0c22fdae-ea0c-41cb-9837-2c0d5b9d66e5.jpg",
+      "linkFile": "http://localhost:5011/sample-file.svg",
+      "size": 49300,
+      "bucket": "potosiminter-bucket",
+      "mimeType": "image/jpeg",
+      "fileType": "image"
+    },
+    {
+      "id": "b0b8837d-3143-457c-b0fa-054a86a38931",
+      "originalName": "headerImage.png",
+      "key": "dd80847a-cc02-442a-8ebb-70f83f6a784a.png",
+      "linkFile": "http://localhost:5011/sample-file.svg",
+      "size": 49300,
+      "bucket": "potosiminter-bucket",
+      "mimeType": "image/png",
+      "fileType": "image"
+    },
+    {
+      "id": "e2617e06-99a1-4154-97cb-6d84054bfcfd",
+      "originalName": "newsImage.jpg",
+      "key": "5d2c83f4-d36a-48cc-97f4-3427d576ff28.png",
+      "linkFile": "http://localhost:5011/sample-file.svg",
+      "size": 49300,
+      "bucket": "potosiminter-bucket",
+      "mimeType": "image/jpeg",
+      "fileType": "image"
+    },
+    {
+      "id": "0400bda6-490a-4345-9053-ba2eb1c9d5a3",
+      "originalName": "paper.pdf",
+      "key": "5053b675-0b48-4717-94ee-24817056cec2.png",
+      "linkFile": "http://localhost:5011/sample-file.svg",
+      "size": 3930000,
+      "bucket": "potosiminter-bucket",
+      "mimeType": "application/pdf",
+      "fileType": "document"
+    },
+    {
+      "id": "b094cb75-86ae-42a5-a6ff-a2491a59a166",
+      "originalName": "salesImage.png",
+      "key": "71486c0a-0d65-4c44-b5cb-0b8c2ed74d5d.png",
+      "linkFile": "http://localhost:5011/sample-file.svg",
+      "size": 49300,
+      "bucket": "potosiminter-bucket",
+      "mimeType": "image/png",
+      "fileType": "image"
+    },
+    {
+      "id": "0f489bc9-75d1-4384-892c-eacc538352ad",
+      "originalName": "profileImage.jpg",
+      "key": "a4372987-d34b-48ef-bafa-3029aed2e325.jpg",
+      "linkFile": "http://localhost:5011/sample-file.svg",
+      "size": 49300,
+      "bucket": "potosiminter-bucket",
+      "mimeType": "image/jpeg",
+      "fileType": "image"
+    },
+    {
+      "id": "59273821-eac6-4d0a-b9a7-372a170249f6",
+      "originalName": "auditExample.png",
+      "key": "c280ae87-bcab-4df0-ad14-6e7bc53efa3f.png",
+      "linkFile": "http://localhost:5011/sample-file.svg",
+      "size": 49300,
+      "bucket": "potosiminter-bucket",
+      "mimeType": "image/png",
+      "fileType": "image"
+    },
+    {
+      "id": "bc468638-2257-4b4f-a7f9-458e7d1c3285",
+      "originalName": "auditExample.png",
+      "key": "f278ab5a-f4bd-497a-acbf-0063f645dd7f.png",
+      "linkFile": "http://localhost:5011/sample-file.svg",
+      "size": 49300,
+      "bucket": "potosiminter-bucket",
+      "mimeType": "image/png",
+      "fileType": "image"
+    }
+  ],
+  "users": [
+    {
+      "id": "78bfa254-80dd-40df-a9d6-46137f9af88a",
+      "name": "Kelci",
+      "lastName": "Cauldwell",
+      "email": "kcauldwell2@gravatar.com",
+      "profileId": "0f489bc9-75d1-4384-892c-eacc538352ad"
+    }
+  ],
+  "locations": [
+    {
+      "id": "641b4b2a-e145-49b5-b75f-a970d8b8f048",
+      "lat": "16.802718",
+      "lng": "120.401159"
+    },
+    {
+      "id": "f3fd9b1e-9c25-4507-97df-b0ca0c3c0f49",
+      "lat": "39.1714266",
+      "lng": "-86.5186022"
+    }
+  ],
+  "company": {
+    "id": "f2f4e966-fb37-4038-85bc-c1d33fe8095f",
+    "name": "Roombo",
+    "description": "sed accumsan felis ut at dolor quis odio consequat varius integer ac leo",
+    "teamDescription": "vel accumsan tellus nisi eu orci mauris lacinia sapien quis libero nullam sit amet turpis"
+  },
+  "project": {
+    "id": "2ea0418b-9142-42bb-895d-a265f20aa66b",
+    "createdAt": "2024-11-26T07:44:34Z",
+    "updatedAt": "2024-11-26T07:44:34Z",
+    "companyId": "f2f4e966-fb37-4038-85bc-c1d33fe8095f",
+    "headerTitle": "lectus in",
+    "headerSubtitle": "vestibulum velit id pretium iaculis diam erat fermentum justo nec condimentum neque sapien placerat ante",
+    "descrTitle": "viverra",
+    "descrSubtitle": "bibendum felis sed interdum venenatis turpis enim blandit mi in porttitor pede",
+    "descrVideoLink": "http://amazon.co.uk/justo.aspx",
+    "auditsDescription": "nulla elit ac nulla sed vel enim sit amet nunc viverra dapibus nulla suscipit",
+    "newsSubtitle": "a ipsum integer a nibh in quis justo maecenas rhoncus aliquam lacus morbi",
+    "colorPaletteId": "d682602a-fbb0-460a-8849-3f4168dbbf07",
+    "fontId": "42334940-e623-4b83-ac93-296cf7805c74",
+    "tags": [
+      "furniture",
+      "permanent"
+    ],
+    "recoveryWallet": "FywwCEvXwKrofYdzNEGYPAyLprMuDvp4SMRsmZmpJ7Tq",
+    "isPermanent": false
+  },
+  "projectLocations": [
+    {
+      "id": "b817d793-1432-4571-b1ee-db03936e4c44",
+      "projectId": "2ea0418b-9142-42bb-895d-a265f20aa66b",
+      "locationId": "641b4b2a-e145-49b5-b75f-a970d8b8f048"
+    }
+  ],
+  "campaign": {
+    "id": "bf8db85f-06d4-428f-85a3-bda31b660e1b",
+    "projectId": "2ea0418b-9142-42bb-895d-a265f20aa66b",
+    "name": "suspendisse potenti cras",
+    "description": "amet diam in magna bibendum imperdiet nullam orci pede venenatis non sodales sed",
+    "tokenSupply": 0,
+    "tokenUnexpectedVariation": 0,
+    "paymentDateRange": 5,
+    "fundraisingGoal": 5000,
+    "minFundraisingGoal": 4000,
+    "warranty": 1,
+    "startDate": "2025-07-18T07:19:59Z",
+    "endDate": "2026-09-04T20:14:42Z"
+  },
+  "token": {
+    "id": "8af7a7cc-f1ea-44c4-82a2-31738f42e301",
+    "projectId": "2ea0418b-9142-42bb-895d-a265f20aa66b",
+    "name": "interdum",
+    "ticker": "LIEE",
+    "supply": 5000,
+    "price": 5,
+    "decimalAmount": 18,
+    "burnable": false
+  },
+  "audits": [
+    {
+      "id": "11827c16-f8f9-440a-ab5d-3dc5688246f3",
+      "projectId": "2ea0418b-9142-42bb-895d-a265f20aa66b",
+      "link": "https://aol.com",
+      "imageId": "59273821-eac6-4d0a-b9a7-372a170249f6"
+    },
+    {
+      "id": "72cd5af3-8f46-4066-845f-1e7b83cfdf39",
+      "projectId": "2ea0418b-9142-42bb-895d-a265f20aa66b",
+      "link": "http://si.edu",
+      "imageId": "bc468638-2257-4b4f-a7f9-458e7d1c3285"
+    }
+  ],
+  "channels": [
+    {
+      "id": "e69b1cfc-645d-4d82-8b5c-a01e9f493449",
+      "type": "email",
+      "content": "mbeddoe2@un.org"
+    },
+    {
+      "id": "91e39a20-bfab-4e0e-8f61-a196fe5c2239",
+      "type": "phone",
+      "content": "+33 907 216 4099"
+    },
+    {
+      "id": "028767bd-7a74-4025-93da-2321be1b6aa6",
+      "type": "linkedin",
+      "content": "Afton"
+    }
+  ],
+  "companyFileStorages": [
+    {
+      "id": "e9e51172-217c-4bcb-bade-e3bee7b597cc",
+      "companyId": "f2f4e966-fb37-4038-85bc-c1d33fe8095f",
+      "fileStorageId": "61185abb-9e98-4737-8d97-6ab8be3a46fb",
+      "tag": "aboutUsImage"
+    },
+    {
+      "id": "ac0a280d-8af9-48da-bbd8-80ae0e0cba20",
+      "companyId": "f2f4e966-fb37-4038-85bc-c1d33fe8095f",
+      "fileStorageId": "b62f666e-3fae-4952-9eee-89b3b10e1a16",
+      "tag": "contactsImage"
+    }
+  ],
+  "companyChannels": [
+    {
+      "id": "4a1ecf58-16f0-425a-9847-83935977f15e",
+      "companyId": "f2f4e966-fb37-4038-85bc-c1d33fe8095f",
+      "channelId": "e69b1cfc-645d-4d82-8b5c-a01e9f493449"
+    },
+    {
+      "id": "bc471cf4-0080-42e6-91ea-74ba4c8d9c17",
+      "companyId": "f2f4e966-fb37-4038-85bc-c1d33fe8095f",
+      "channelId": "91e39a20-bfab-4e0e-8f61-a196fe5c2239"
+    }
+  ],
+  "companyLocations": [
+    {
+      "id": "a8e4694c-c995-4cf9-a97f-ed16c3b0b043",
+      "companyId": "f2f4e966-fb37-4038-85bc-c1d33fe8095f",
+      "locationId": "f3fd9b1e-9c25-4507-97df-b0ca0c3c0f49"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "a089e392-b04b-4406-bad6-b6230eb866df",
+      "campaignId": "bf8db85f-06d4-428f-85a3-bda31b660e1b",
+      "targetDate": "2023-12-24T08:40:36Z",
+      "description": "rutrum neque aenean"
+    },
+    {
+      "id": "0d8d8aef-10de-425e-b555-6c56c1ef0d0e",
+      "campaignId": "bf8db85f-06d4-428f-85a3-bda31b660e1b",
+      "targetDate": "2024-02-28T14:32:13Z",
+      "description": "nisl"
+    },
+    {
+      "id": "3c33dec1-0714-4286-8b76-f9b42b4a0b27",
+      "campaignId": "bf8db85f-06d4-428f-85a3-bda31b660e1b",
+      "targetDate": "2024-05-28T21:21:11Z",
+      "description": "aenean lectus pellentesque eget"
+    }
+  ],
+  "payments": [
+    {
+      "id": "384d1f65-2d55-46a7-9e55-43ad7f5ab9d0",
+      "campaignId": "bf8db85f-06d4-428f-85a3-bda31b660e1b",
+      "paymentDate": "2025-01-01T00:00:00Z",
+      "ratio": 20,
+      "profitability": 5
+    },
+    {
+      "id": "295da026-c025-4575-9d30-ae0beb573db7",
+      "campaignId": "bf8db85f-06d4-428f-85a3-bda31b660e1b",
+      "paymentDate": "2025-03-01T00:00:00Z",
+      "ratio": 20,
+      "profitability": 3
+    },
+    {
+      "id": "437c5809-9ae6-45b0-b3a8-6eed1a5fdf6e",
+      "campaignId": "bf8db85f-06d4-428f-85a3-bda31b660e1b",
+      "paymentDate": "2025-06-01T00:00:00Z",
+      "ratio": 60,
+      "profitability": 7
+    }
+  ],
+  "projectFileStorages": [
+    {
+      "id": "d94d6e1a-60ac-4faa-8bf3-b129c236045a",
+      "projectId": "2ea0418b-9142-42bb-895d-a265f20aa66b",
+      "fileStorageId": "b0b8837d-3143-457c-b0fa-054a86a38931",
+      "tag": "headerImage"
+    },
+    {
+      "id": "f402b709-6a63-439d-9bfc-28a514abdaba",
+      "projectId": "2ea0418b-9142-42bb-895d-a265f20aa66b",
+      "fileStorageId": "e2617e06-99a1-4154-97cb-6d84054bfcfd",
+      "tag": "newsImage"
+    },
+    {
+      "id": "e4178659-1485-4f70-9d31-c8c426236a96",
+      "projectId": "2ea0418b-9142-42bb-895d-a265f20aa66b",
+      "fileStorageId": "0400bda6-490a-4345-9053-ba2eb1c9d5a3",
+      "tag": "paper"
+    },
+    {
+      "id": "a7fb86b2-888b-435a-85c0-ee7d8135b476",
+      "projectId": "2ea0418b-9142-42bb-895d-a265f20aa66b",
+      "fileStorageId": "b094cb75-86ae-42a5-a6ff-a2491a59a166",
+      "tag": "salesImage"
+    }
+  ],
+  "teamMembers": [
+    {
+      "id": "a731ebae-7a6d-4061-907f-a098f00c4342",
+      "companyId": "f2f4e966-fb37-4038-85bc-c1d33fe8095f",
+      "userId": "78bfa254-80dd-40df-a9d6-46137f9af88a",
+      "position": "Legal",
+      "experience": "Clinical Specialist"
+    }
+  ],
+  "userChannels": [
+    {
+      "id": "c1d4d620-e22a-4516-aaf9-7dc4913282c0",
+      "userId": "78bfa254-80dd-40df-a9d6-46137f9af88a",
+      "channelId": "028767bd-7a74-4025-93da-2321be1b6aa6"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "cattletoken",
+  "private": true,
+  "description": "Utilidades locales del repositorio CattleToken (deploy del programa Anchor cattle_platform).",
+  "scripts": {
+    "deploy:local": "node deploy-local.js"
+  },
+  "dependencies": {
+    "bs58": "^6.0.0"
+  }
+}

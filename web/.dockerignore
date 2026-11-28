@@ -1,0 +1,11 @@
+node_modules
+.git
+.gitlab-ci.yml
+Dockerfile
+docker-compose*.yml
+image.tar
+.next
+coverage
+.vscode
+*.log
+.env*.local

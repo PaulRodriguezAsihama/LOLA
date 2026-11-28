@@ -1,0 +1,20 @@
+[
+  {
+    "id": "c68b5bf1-f849-46e7-a9c5-629f08014ece",
+    "companyId": "d754083b-22c9-47f1-a7df-5eaf9849fa63",
+    "fileStorageId": "3d739319-a7f3-45f6-a872-1cc742caee9e",
+    "tag": "aboutUsImage"
+  },
+  {
+    "id": "368d9477-b419-4e57-aff5-03f4caf742b0",
+    "companyId": "0129441e-011a-4b5f-8120-a143c2d4e00a",
+    "fileStorageId": "38b2ff38-ae32-43aa-afa7-dcdabd4275ef",
+    "tag": "contactsImage"
+  },
+  {
+    "id": "5bf3804f-7422-4774-9b13-f0cde3c793ec",
+    "companyId": "d754083b-22c9-47f1-a7df-5eaf9849fa63",
+    "fileStorageId": "488843e5-1d66-472b-9745-26a462d89286",
+    "tag": "contactsImage"
+  }
+]

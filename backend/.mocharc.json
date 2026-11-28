@@ -1,0 +1,7 @@
+{
+  "extension": ["js"],
+  "spec": "dist/__tests__/**/*.test.js",
+  "timeout": 15000,
+  "allow-console-logs": true,
+  "recursive": true
+}

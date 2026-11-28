@@ -1,0 +1,307 @@
+name: E2E Tests - US-5.2 Pilot Validation
+
+on:
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'admin/**'
+      - 'backend/**'
+      - 'contracts/**'
+      - 'docker-compose*.yml'
+      - '.github/workflows/e2e-tests.yml'
+  schedule:
+    - cron: '0 6 * * 1-5'  # Run weekdays at 06:00 UTC
+  workflow_dispatch:  # Manual trigger
+    inputs:
+      environment:
+        description: 'Target environment'
+        required: true
+        default: 'devnet'
+        type: choice
+        options:
+          - devnet
+          - local
+
+env:
+  NODE_VERSION: '20'
+  ADMIN_URL: 'http://localhost:3000'
+  BACKEND_URL: 'http://localhost:5011'
+  SOLANA_DEVNET_RPC: ${{ secrets.SOLANA_DEVNET_RPC || 'https://api.devnet.solana.com' }}
+  ANCHOR_PROGRAM_ID: ${{ secrets.ANCHOR_PROGRAM_ID }}
+
+jobs:
+  e2e-happy-path:
+    name: 'E2E: Happy Path'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres123
+          POSTGRES_DB: potosi
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: admin/package-lock.json
+
+      - name: Install admin dependencies
+        run: npm ci
+        working-directory: ./admin
+
+      - name: Install Playwright
+        run: npx playwright install --with-deps chromium
+        working-directory: ./admin
+
+      - name: Build backend
+        run: |
+          npm ci
+          npm run build
+        working-directory: ./backend
+
+      - name: Start backend
+        run: |
+          node dist/migrate
+          node dist/index.js &
+          sleep 5
+        working-directory: ./backend
+        env:
+          DB_HOST: localhost
+          DB_PORT: 5432
+          DB_USER: postgres
+          DB_PASS: postgres123
+          DB_NAME: potosi
+          PORT: 5011
+          HOST: 0.0.0.0
+
+      - name: Run E2E Happy Path
+        run: npx playwright test e2e/scenarios/happy-path.spec.ts --project=happy-path
+        working-directory: ./admin
+        env:
+          ADMIN_URL: http://localhost:3000
+          BACKEND_URL: http://localhost:5011
+          SOLANA_DEVNET_RPC: ${{ env.SOLANA_DEVNET_RPC }}
+          ANCHOR_PROGRAM_ID: ${{ env.ANCHOR_PROGRAM_ID }}
+          ADMIN_EMAIL: admin@cattle-token.com
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          GOVERNANCE_WALLET_KEYPAIR: ${{ secrets.GOVERNANCE_WALLET_KEYPAIR }}
+          OPERATIONS_WALLET_KEYPAIR: ${{ secrets.OPERATIONS_WALLET_KEYPAIR }}
+          TREASURY_WALLET_KEYPAIR: ${{ secrets.TREASURY_WALLET_KEYPAIR }}
+          INVESTOR1_WALLET_KEYPAIR: ${{ secrets.INVESTOR1_WALLET_KEYPAIR }}
+          INVESTOR2_WALLET_KEYPAIR: ${{ secrets.INVESTOR2_WALLET_KEYPAIR }}
+          INVESTOR3_WALLET_KEYPAIR: ${{ secrets.INVESTOR3_WALLET_KEYPAIR }}
+          USDT_MINT_ADDRESS: ${{ secrets.USDT_MINT_ADDRESS }}
+
+      - name: Upload Happy Path Results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-happy-path-results
+          path: admin/test-results/
+          retention-days: 7
+
+  e2e-soft-cap-partial:
+    name: 'E2E: Soft Cap Partial'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: e2e-happy-path
+    # Allow running even if happy path fails (independent scenarios)
+    if: always()
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres123
+          POSTGRES_DB: potosi
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: admin/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: ./admin
+
+      - name: Install Playwright
+        run: npx playwright install --with-deps chromium
+        working-directory: ./admin
+
+      - name: Start backend
+        run: |
+          cd backend
+          npm ci
+          npm run build
+          node dist/migrate
+          node dist/index.js &
+          sleep 5
+        env:
+          DB_HOST: localhost
+          DB_PORT: 5432
+          DB_USER: postgres
+          DB_PASS: postgres123
+          DB_NAME: potosi
+          PORT: 5011
+
+      - name: Run E2E Soft Cap Partial
+        run: npx playwright test e2e/scenarios/soft-cap-partial.spec.ts --project=soft-cap-partial
+        working-directory: ./admin
+        env:
+          ADMIN_URL: http://localhost:3000
+          BACKEND_URL: http://localhost:5011
+          SOLANA_DEVNET_RPC: ${{ env.SOLANA_DEVNET_RPC }}
+          ANCHOR_PROGRAM_ID: ${{ env.ANCHOR_PROGRAM_ID }}
+          ADMIN_EMAIL: admin@cattle-token.com
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          GOVERNANCE_WALLET_KEYPAIR: ${{ secrets.GOVERNANCE_WALLET_KEYPAIR }}
+          OPERATIONS_WALLET_KEYPAIR: ${{ secrets.OPERATIONS_WALLET_KEYPAIR }}
+          TREASURY_WALLET_KEYPAIR: ${{ secrets.TREASURY_WALLET_KEYPAIR }}
+          INVESTOR1_WALLET_KEYPAIR: ${{ secrets.INVESTOR1_WALLET_KEYPAIR }}
+          INVESTOR2_WALLET_KEYPAIR: ${{ secrets.INVESTOR2_WALLET_KEYPAIR }}
+          INVESTOR3_WALLET_KEYPAIR: ${{ secrets.INVESTOR3_WALLET_KEYPAIR }}
+          USDT_MINT_ADDRESS: ${{ secrets.USDT_MINT_ADDRESS }}
+
+      - name: Upload Soft Cap Partial Results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-soft-cap-partial-results
+          path: admin/test-results/
+          retention-days: 7
+
+  e2e-fail-below-soft-cap:
+    name: 'E2E: Fail Below Soft Cap'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: e2e-soft-cap-partial
+    if: always()
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres123
+          POSTGRES_DB: potosi
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: admin/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: ./admin
+
+      - name: Install Playwright
+        run: npx playwright install --with-deps chromium
+        working-directory: ./admin
+
+      - name: Start backend
+        run: |
+          cd backend
+          npm ci
+          npm run build
+          node dist/migrate
+          node dist/index.js &
+          sleep 5
+        env:
+          DB_HOST: localhost
+          DB_PORT: 5432
+          DB_USER: postgres
+          DB_PASS: postgres123
+          DB_NAME: potosi
+          PORT: 5011
+
+      - name: Run E2E Fail Below Soft Cap
+        run: npx playwright test e2e/scenarios/fail-below-soft-cap.spec.ts --project=fail-below-soft-cap
+        working-directory: ./admin
+        env:
+          ADMIN_URL: http://localhost:3000
+          BACKEND_URL: http://localhost:5011
+          SOLANA_DEVNET_RPC: ${{ env.SOLANA_DEVNET_RPC }}
+          ANCHOR_PROGRAM_ID: ${{ env.ANCHOR_PROGRAM_ID }}
+          ADMIN_EMAIL: admin@cattle-token.com
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          GOVERNANCE_WALLET_KEYPAIR: ${{ secrets.GOVERNANCE_WALLET_KEYPAIR }}
+          OPERATIONS_WALLET_KEYPAIR: ${{ secrets.OPERATIONS_WALLET_KEYPAIR }}
+          TREASURY_WALLET_KEYPAIR: ${{ secrets.TREASURY_WALLET_KEYPAIR }}
+          INVESTOR1_WALLET_KEYPAIR: ${{ secrets.INVESTOR1_WALLET_KEYPAIR }}
+          INVESTOR2_WALLET_KEYPAIR: ${{ secrets.INVESTOR2_WALLET_KEYPAIR }}
+          INVESTOR3_WALLET_KEYPAIR: ${{ secrets.INVESTOR3_WALLET_KEYPAIR }}
+          USDT_MINT_ADDRESS: ${{ secrets.USDT_MINT_ADDRESS }}
+
+      - name: Upload Fail Below Soft Cap Results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-fail-below-soft-cap-results
+          path: admin/test-results/
+          retention-days: 7
+
+  e2e-summary:
+    name: 'E2E Test Summary'
+    runs-on: ubuntu-latest
+    needs: [e2e-happy-path, e2e-soft-cap-partial, e2e-fail-below-soft-cap]
+    if: always()
+
+    steps:
+      - name: Check all E2E results
+        run: |
+          echo "=== E2E Test Summary for US-5.2 ==="
+          echo ""
+          echo "Happy Path:        ${{ needs.e2e-happy-path.result }}"
+          echo "Soft Cap Partial:  ${{ needs.e2e-soft-cap-partial.result }}"
+          echo "Fail Below Soft Cap: ${{ needs.e2e-fail-below-soft-cap.result }}"
+          echo ""
+          echo "Acceptance Criteria:"
+          echo "- Caso feliz completo aprobado: ${{ needs.e2e-happy-path.result == 'success' && '✅' || '❌' }}"
+          echo "- Caso soft cap parcial aprobado: ${{ needs.e2e-soft-cap-partial.result == 'success' && '✅' || '❌' }}"
+          echo "- Caso fail por debajo de soft cap aprobado: ${{ needs.e2e-fail-below-soft-cap.result == 'success' && '✅' || '❌' }}"
+          echo ""
+          if [[ "${{ needs.e2e-happy-path.result }}" == "success" && \
+                "${{ needs.e2e-soft-cap-partial.result }}" == "success" && \
+                "${{ needs.e2e-fail-below-soft-cap.result }}" == "success" ]]; then
+            echo "✅ ALL E2E TESTS PASSED - US-5.2 Pilot Validation Complete"
+          else
+            echo "❌ Some E2E tests failed - Review artifacts for details"
+            exit 1
+          fi

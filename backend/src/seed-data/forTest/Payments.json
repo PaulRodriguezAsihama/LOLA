@@ -1,0 +1,23 @@
+[
+  {
+    "id": "6b7119e0-fea8-4b2d-8a45-140652fd7ad6",
+    "campaignId": "cf0a3b35-ecbe-43ba-9095-925313c20260",
+    "paymentDate": "2025-01-01T00:00:00Z",
+    "ratio": 20,
+    "profitability": 11
+  },
+  {
+    "id": "ed0027f8-7867-473c-9047-d6049f10bc4c",
+    "campaignId": "cf0a3b35-ecbe-43ba-9095-925313c20260",
+    "paymentDate": "2025-03-01T00:00:00Z",
+    "ratio": 20,
+    "profitability": 88
+  },
+  {
+    "id": "bad5c387-75a9-42ba-be3c-83650b985370",
+    "campaignId": "cf0a3b35-ecbe-43ba-9095-925313c20260",
+    "paymentDate": "2025-06-01T00:00:00Z",
+    "ratio": 60,
+    "profitability": 3
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "bf5e908b-7f16-4f07-9abb-1234583cd814",
+    "campaignId": "7568e6ea-73bb-484a-9c28-06fbd47fc0d1",
+    "targetDate": "2024-02-23T14:52:23Z",
+    "description": "in sagittis dui vel"
+  },
+  {
+    "id": "e834dbb7-d8ba-44cb-9754-a9fccfeee479",
+    "campaignId": "cf0a3b35-ecbe-43ba-9095-925313c20260",
+    "targetDate": "2024-09-27T06:18:43Z",
+    "description": "sagittis"
+  },
+  {
+    "id": "e88b4d66-7d47-4cb6-9e36-42305a626dda",
+    "campaignId": "cf0a3b35-ecbe-43ba-9095-925313c20260",
+    "targetDate": "2024-04-10T09:15:30Z",
+    "description": "eget eleifend luctus ultricies eu nibh"
+  },
+  {
+    "id": "6fc39070-bd73-4e5e-855b-8506b4f649ca",
+    "campaignId": "cf0a3b35-ecbe-43ba-9095-925313c20260",
+    "targetDate": "2024-10-26T11:03:09Z",
+    "description": "viverra pede ac diam"
+  }
+]

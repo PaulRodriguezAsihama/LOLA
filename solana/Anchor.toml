@@ -1,0 +1,20 @@
+[features]
+seeds = false
+[programs.localnet]
+cattle_platform = "BahSaXBBax99awaWDW9TibDLMUf9xwVU3rPpRmg7uFsR"
+
+[programs.devnet]
+cattle_platform = "BahSaXBBax99awaWDW9TibDLMUf9xwVU3rPpRmg7uFsR"
+
+[programs.mainnet]
+cattle_platform = "BahSaXBBax99awaWDW9TibDLMUf9xwVU3rPpRmg7uFsR"
+
+[registry]
+url = "https://api.devnet.solana.com"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"

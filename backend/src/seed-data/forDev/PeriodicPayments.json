@@ -1,0 +1,226 @@
+[
+  {
+    "id": "139eabce-1004-4c52-ad55-cee7105a241a",
+    "campaignId": "bf8db85f-06d4-428f-85a3-bda31b660e1b",
+    "startPaymentDate": "2025-03-20T18:42:20Z",
+    "periodNum": 4,
+    "period": "week",
+    "profitability": 59
+  },
+  {
+    "id": "0799232b-8793-4d9d-b654-b4cd528746dc",
+    "campaignId": "f0ac315b-3bb0-47cf-9c5e-bc043e8c3d2c",
+    "startPaymentDate": "2025-03-08T07:15:22Z",
+    "periodNum": 9,
+    "period": "year",
+    "profitability": 4
+  },
+  {
+    "id": "01172420-b687-4658-9318-5841510d5bbf",
+    "campaignId": "e62ec636-e051-41d7-b2b5-5bdd191b696e",
+    "startPaymentDate": "2025-03-10T11:27:18Z",
+    "periodNum": 5,
+    "period": "year",
+    "profitability": 28
+  },
+  {
+    "id": "1cecb706-1267-4030-8e07-383dbb893dd4",
+    "campaignId": "c74c3970-3337-4da6-8165-923e949cdf25",
+    "startPaymentDate": "2025-02-23T17:26:18Z",
+    "periodNum": 3,
+    "period": "month",
+    "profitability": 94
+  },
+  {
+    "id": "e101c313-29a0-48e3-ab7f-8736dd473c41",
+    "campaignId": "cb2daade-842a-42e4-a206-90ce2d4ec1d9",
+    "startPaymentDate": "2025-03-07T14:42:40Z",
+    "periodNum": 9,
+    "period": "year",
+    "profitability": 98
+  },
+  {
+    "id": "e38cd2d5-6af7-422c-8c74-3e8b5e918913",
+    "campaignId": "a27db20f-b192-43be-8062-3b376289cb7d",
+    "startPaymentDate": "2025-01-11T22:17:37Z",
+    "periodNum": 2,
+    "period": "month",
+    "profitability": 13
+  },
+  {
+    "id": "7a4f3fe1-fc08-484a-b279-b347b6b97ce1",
+    "campaignId": "f97bcbfa-4250-4cd3-97f6-8c99c9005280",
+    "startPaymentDate": "2025-03-07T03:38:19Z",
+    "periodNum": 4,
+    "period": "week",
+    "profitability": 94
+  },
+  {
+    "id": "907fc1d0-3ef7-4abf-87a2-d22dfa3f1219",
+    "campaignId": "2b28fbd0-528b-4454-838c-7ad4a6aa31b1",
+    "startPaymentDate": "2025-01-30T16:18:37Z",
+    "periodNum": 8,
+    "period": "month",
+    "profitability": 65
+  },
+  {
+    "id": "a8fa0717-64a0-419d-86a4-8f1af9cc1f40",
+    "campaignId": "a1417b43-785a-44eb-8ed3-6e11c959f63a",
+    "startPaymentDate": "2025-03-19T21:01:34Z",
+    "periodNum": 6,
+    "period": "week",
+    "profitability": 72
+  },
+  {
+    "id": "44f32127-2987-414f-bc30-ea65361f4d79",
+    "campaignId": "ea350397-231d-46d5-8668-d8bf848ec4db",
+    "startPaymentDate": "2025-01-19T22:46:37Z",
+    "periodNum": 9,
+    "period": "month",
+    "profitability": 33
+  },
+  {
+    "id": "70b363e3-cb88-4ef0-b45e-25523e448a4e",
+    "campaignId": "7179c0ae-82f0-4fbb-90ea-8b8f2d2ff44b",
+    "startPaymentDate": "2025-02-04T04:02:33Z",
+    "periodNum": 4,
+    "period": "month",
+    "profitability": 49
+  },
+  {
+    "id": "a6f40773-545a-4884-a3ed-80b871802cba",
+    "campaignId": "f81ce081-e493-4c9c-97fc-7197c2bd9a87",
+    "startPaymentDate": "2025-03-13T02:18:24Z",
+    "periodNum": 9,
+    "period": "week",
+    "profitability": 40
+  },
+  {
+    "id": "6d831acb-e922-4de9-9ae2-fe7db58022a5",
+    "campaignId": "08e3f413-82c2-4e13-a479-a08a9a77cf77",
+    "startPaymentDate": "2025-02-23T21:47:01Z",
+    "periodNum": 10,
+    "period": "week",
+    "profitability": 33
+  },
+  {
+    "id": "ffff4442-4efe-4ec9-9e5e-ef125a3650a6",
+    "campaignId": "d5178844-fa0f-4187-bd9f-4ef367c3939a",
+    "startPaymentDate": "2025-03-06T09:21:27Z",
+    "periodNum": 7,
+    "period": "month",
+    "profitability": 84
+  },
+  {
+    "id": "f556174a-f5b5-4523-90ef-5e7cd8c3a564",
+    "campaignId": "4f35ccc2-1d5a-4220-b65d-eed6e73f53e6",
+    "startPaymentDate": "2025-03-20T22:59:39Z",
+    "periodNum": 3,
+    "period": "week",
+    "profitability": 28
+  },
+  {
+    "id": "caa1d585-af61-44f5-ad58-bd6ac6d68f64",
+    "campaignId": "f771be91-b315-4999-baba-c48962ed9c6d",
+    "startPaymentDate": "2025-01-05T10:42:23Z",
+    "periodNum": 5,
+    "period": "month",
+    "profitability": 85
+  },
+  {
+    "id": "32925cab-8661-4426-9f53-7f86ce1d359c",
+    "campaignId": "26994339-d944-4b67-977f-06d268f64ce2",
+    "startPaymentDate": "2025-03-02T16:49:47Z",
+    "periodNum": 2,
+    "period": "week",
+    "profitability": 4
+  },
+  {
+    "id": "48d9fe16-8a33-4dc3-b027-00113c510125",
+    "campaignId": "d66b224f-ca76-40b1-8129-d61352605ca0",
+    "startPaymentDate": "2025-03-29T06:21:54Z",
+    "periodNum": 4,
+    "period": "year",
+    "profitability": 49
+  },
+  {
+    "id": "1b1fe0c5-277f-4fc3-baf0-fced59ed4bde",
+    "campaignId": "237d8912-2ea5-4119-8fbe-0dc1108a715f",
+    "startPaymentDate": "2025-02-19T00:22:36Z",
+    "periodNum": 4,
+    "period": "year",
+    "profitability": 56
+  },
+  {
+    "id": "2f30e0b8-3b3e-47bd-97af-fd4db3d9071e",
+    "campaignId": "bd4bb1bb-8188-4910-bb8b-bbddaddd9d59",
+    "startPaymentDate": "2025-03-31T05:23:44Z",
+    "periodNum": 5,
+    "period": "month",
+    "profitability": 67
+  },
+  {
+    "id": "886b53e5-107f-4851-ba6b-85d2e9eab3fe",
+    "campaignId": "2a265045-1248-4639-978b-4d4114199952",
+    "startPaymentDate": "2025-01-08T08:21:13Z",
+    "periodNum": 4,
+    "period": "year",
+    "profitability": 44
+  },
+  {
+    "id": "a6020ae4-cbc5-4221-8646-6f8e9a4ce7d8",
+    "campaignId": "943a48d7-8c41-4e38-b133-5ba2bf9a83ff",
+    "startPaymentDate": "2025-03-22T07:51:24Z",
+    "periodNum": 7,
+    "period": "month",
+    "profitability": 64
+  },
+  {
+    "id": "10b9b35b-c934-4963-95c4-9eff8b545cb5",
+    "campaignId": "823455c9-df1f-41c9-af89-a7e08f102523",
+    "startPaymentDate": "2025-01-22T07:15:59Z",
+    "periodNum": 8,
+    "period": "month",
+    "profitability": 8
+  },
+  {
+    "id": "5fabb329-92bf-4e56-a602-ff2ac0392305",
+    "campaignId": "c14df3eb-ab4c-4ba1-a0ef-a575c75502f0",
+    "startPaymentDate": "2025-03-25T00:10:21Z",
+    "periodNum": 1,
+    "period": "week",
+    "profitability": 81
+  },
+  {
+    "id": "3568e785-bb0d-475d-a5dc-8a5600df7a99",
+    "campaignId": "2ac67e55-4110-4a89-af6b-4ccc03f8264e",
+    "startPaymentDate": "2025-02-07T12:50:13Z",
+    "periodNum": 8,
+    "period": "year",
+    "profitability": 72
+  },
+  {
+    "id": "b52edd85-dc41-4c9f-a3cb-078c42326be2",
+    "campaignId": "8ef2b74a-a6ad-4cb5-95e4-415989c7a36a",
+    "startPaymentDate": "2025-02-02T13:40:59Z",
+    "periodNum": 6,
+    "period": "month",
+    "profitability": 33
+  },
+  {
+    "id": "b699665e-f53a-4134-889d-53a23053f206",
+    "campaignId": "606f1476-2bb7-4f55-b52e-8c0a585ef529",
+    "startPaymentDate": "2025-01-12T00:57:03Z",
+    "periodNum": 3,
+    "period": "month",
+    "profitability": 55
+  },
+  {
+    "id": "0f653b54-a9fd-4f90-8c08-1cbd42b26014",
+    "campaignId": "f0febf44-363b-44bb-8b22-327ba0ed068a",
+    "startPaymentDate": "2025-01-30T01:52:28Z",
+    "periodNum": 4,
+    "period": "month",
+    "profitability": 14
+  }
+]

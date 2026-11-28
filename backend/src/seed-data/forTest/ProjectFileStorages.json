@@ -1,0 +1,44 @@
+[
+  {
+    "id": "786eb950-15a0-43bc-9758-5407d5ac6ba9",
+    "projectId": "a5b2cebf-77f0-4096-bbd1-98a4900e3024",
+    "fileStorageId": "07aed592-43cd-424b-a471-0dc804d915e9",
+    "tag": "headerImage"
+  },
+  {
+    "id": "cc927af8-6197-45a2-aabd-0a2203ee83ef",
+    "projectId": "9da004b7-6131-4627-aa1a-0edef29aceda",
+    "fileStorageId": "99c9f2f5-d5a6-4eea-9c9b-4a9cdd07790b",
+    "tag": "headerImage"
+  },
+  {
+    "id": "3d46f130-6e08-40e0-8131-a762eb305335",
+    "projectId": "a5b2cebf-77f0-4096-bbd1-98a4900e3024",
+    "fileStorageId": "88a63ba9-d3c4-43b6-908c-0617df470faa",
+    "tag": "newsImage"
+  },
+  {
+    "id": "5e09dbdf-49e7-45c3-82fb-f79d38fe9390",
+    "projectId": "9da004b7-6131-4627-aa1a-0edef29aceda",
+    "fileStorageId": "5b4bd903-5279-4171-aa75-14bdd12c09a8",
+    "tag": "newsImage"
+  },
+  {
+    "id": "e41184c1-5a58-49b2-9e8b-47a23f1e0e62",
+    "projectId": "a5b2cebf-77f0-4096-bbd1-98a4900e3024",
+    "fileStorageId": "fd71bc15-089b-4260-9ad2-d95549b207d3",
+    "tag": "paper"
+  },
+  {
+    "id": "ed7bce79-113b-4c5e-af36-9b6cbb572b5a",
+    "projectId": "9da004b7-6131-4627-aa1a-0edef29aceda",
+    "fileStorageId": "511f433b-ed01-422e-9678-c2f5acb9c102",
+    "tag": "paper"
+  },
+  {
+    "id": "29392b5b-5891-4f70-b356-9495d220ec95",
+    "projectId": "9da004b7-6131-4627-aa1a-0edef29aceda",
+    "fileStorageId": "6f8f18ea-e88c-487d-af3b-91df1685f00d",
+    "tag": "salesImage"
+  }
+]

@@ -1,0 +1,123 @@
+# .github/workflows/build-deploy.yml
+name: Build & Deploy Cattle Platform to Devnet
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'solana/**'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    
+    env:
+      SOLANA_RPC_URL: https://api.devnet.solana.com
+      
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Rust 1.75.0 (compatible con Solana 1.18.17)
+        uses: dtolnay/rust-toolchain@1.75.0
+        with:
+          components: rustfmt, clippy
+          target: bpfel-unknown-unknown
+
+      - name: Cache Cargo registry
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: cargo-${{ runner.os }}-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            cargo-${{ runner.os }}-
+
+      - name: Cache Solana toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/solana/install
+          key: solana-${{ runner.os }}-1.18.17
+
+      - name: Install Solana CLI 1.18.17
+        run: |
+          sh -c "$(curl -sSfL https://release.solana.com/v1.18.17/install)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> $GITHUB_PATH
+
+      - name: Verify toolchain
+        run: |
+          rustc --version
+          cargo --version
+          solana --version
+          anchor --version
+
+      - name: Setup workspace dependencies fix
+        working-directory: ./solana
+        run: |
+          # Ensure Cargo.lock v3 exists
+          if [ ! -f Cargo.lock ] || ! head -1 Cargo.lock | grep -q "version = 3"; then
+            echo "Generating v3 lockfile..."
+            cargo generate-lockfile
+          fi
+
+      - name: Build program (with idl-build feature)
+        working-directory: ./solana
+        run: |
+          # Ensure lockfile is v3 and readable
+          chmod 644 Cargo.lock 2>/dev/null || true
+          cargo build-sbf --features idl-build --locked
+
+      - name: Verify IDL generated
+        working-directory: ./solana
+        run: |
+          ls -la target/idl/cattle_platform.json
+          echo "IDL address: $(jq -r .address target/idl/cattle_platform.json)"
+
+      - name: Deploy to Devnet
+        working-directory: ./solana
+        env:
+          SOLANA_AUTHORITY_SECRET_KEY: ${{ secrets.SOLANA_AUTHORITY_SECRET_KEY }}
+          SOLANA_PROGRAM_KEYPAIR: ${{ secrets.SOLANA_PROGRAM_KEYPAIR }}
+        run: |
+          # Deploy with explicit keypair (upgrade authority retained)
+          anchor deploy \
+            --provider.cluster devnet \
+            --provider.wallet ~/.config/solana/id.json \
+            --program-keypair ${{ secrets.SOLANA_PROGRAM_KEYPAIR }} \
+            --upgrade-authority ${{ secrets.SOLANA_AUTHORITY_SECRET_KEY }}
+
+      - name: Initialize platform with Mock USDC
+        working-directory: ./solana
+        env:
+          SOLANA_AUTHORITY_SECRET_KEY: ${{ secrets.SOLANA_AUTHORITY_SECRET_KEY }}
+          SOLANA_RPC_URL: https://api.devnet.solana.com
+        run: |
+          anchor run initialize-platform
+
+      - name: Setup policy and template
+        working-directory: ./solana
+        env:
+          SOLANA_AUTHORITY_SECRET_KEY: ${{ secrets.SOLANA_AUTHORITY_SECRET_KEY }}
+          SOLANA_RPC_URL: https://api.devnet.solana.com
+        run: |
+          anchor run setup-policy-and-template
+
+      - name: Run E2E investment test
+        working-directory: ./backend
+        env:
+          SOLANA_AUTHORITY_SECRET_KEY: ${{ secrets.SOLANA_AUTHORITY_SECRET_KEY }}
+          SOLANA_RPC_URL: https://api.devnet.solana.com
+          SOLANA_PROGRAM_ID: FongQzkajHev2xMb4V1vvxZSUbuhs2Fxx9hinEw5H6pC
+        run: |
+          npm ci
+          npm run build
+          node dist/solana/test-invest-devnet.js

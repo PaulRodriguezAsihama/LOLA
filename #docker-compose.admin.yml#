@@ -1,0 +1,19 @@
+
+version: "3.9"
+
+services:
+  admin:
+    image: registry.gitlab.com/paul.rodriguez.asihama/cattletoken/admin:latest
+    build:
+      context: ./admin
+      args:
+        NEXT_PUBLIC_REST_API_ENDPOINT: "http://localhost:5011/"
+        NEXT_PUBLIC_SOLANA_RPC_URL: "https://api.devnet.solana.com"
+        NEXT_PUBLIC_SOLANA_SIGNER_ADDRESS: ""
+    container_name: cattletoken-admin
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    # El frontend Next.js se sirve en localhost:3000
+    # Las llamadas Axios desde el navegador van a localhost:5011 (backend)
+    # No necesita depends_on porque no se comunica directo con backend por red interna

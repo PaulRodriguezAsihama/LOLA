@@ -1,0 +1,79 @@
+stages:
+  - test
+  - build
+  - deploy
+
+variables:
+  IP_SERVER: '54.94.224.83'
+  DOCKER_HOST: tcp://docker:2375/
+  DOCKER_TLS_CERTDIR: ''
+  PORT_DEV: '5011'
+  PORT_PROD: '5010'
+  IMAGE_BASE: '$CI_REGISTRY_IMAGE/backend'
+
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: always
+      variables:
+        ENV_CONTENT: '$ENV_DEV'
+        PORT: '$PORT_DEV'
+        IMAGE_TAG: 'dev'
+    - if: '$CI_COMMIT_TAG'
+      when: always
+      variables:
+        ENV_CONTENT: '$ENV_PROD'
+        PORT: '$PORT_PROD'
+        IMAGE_TAG: 'prod'
+    - when: never
+
+.default_docker: &default_docker
+  image: docker:20.10.7
+  services:
+    - docker:20.10.7-dind
+
+test:
+  stage: test
+  <<: *default_docker
+  script:
+    - echo "$FIREBASE_SA" > ./src/seed-data/auxiliar/fcm.json
+    - echo "$ENV_CONTENT" > ./.env
+    - docker build --target test -t mi-app-test .
+    - docker run --rm mi-app-test
+
+build:
+  stage: build
+  <<: *default_docker
+  before_script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  script:
+    - echo "$FIREBASE_SA" > ./src/seed-data/auxiliar/fcm.json
+    - echo "$ENV_CONTENT" > ./.env
+    - docker build --target deploy --build-arg PORT=$PORT -t $IMAGE_BASE:$IMAGE_TAG .
+    - docker tag $IMAGE_BASE:$IMAGE_TAG $IMAGE_BASE:$CI_COMMIT_SHORT_SHA
+    - docker push $IMAGE_BASE:$IMAGE_TAG
+    - docker push $IMAGE_BASE:$CI_COMMIT_SHORT_SHA
+
+deploy:
+  stage: deploy
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache docker-cli openssh-client
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh-keygen -R $IP_SERVER || true
+    - ssh-keyscan $IP_SERVER >> ~/.ssh/known_hosts
+  script:
+    - |
+      ssh -i ~/.ssh/id_rsa gitlab@$IP_SERVER "
+        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+        docker rm -f $IMAGE_TAG || true
+        docker system prune -af --volumes || true
+        docker pull $IMAGE_BASE:$IMAGE_TAG
+        docker run -d --name $IMAGE_TAG --memory 300m --cpus 0.15 --restart=always \
+        -p $PORT:$PORT \
+        -e SOLANA_AUTHORITY_SECRET_KEY=$SOLANA_AUTHORITY_SECRET_KEY \
+        $IMAGE_BASE:$IMAGE_TAG
+      "
