@@ -262,6 +262,59 @@ export class SolanaCampaignService {
     });
   }
 
+  /**
+   * Mirror a state the campaign already reached ON-CHAIN into the DB.
+   *
+   * Unlike updateState(), this does not block `active` / `collateral_pending`:
+   * it is meant for the launch service, right after it confirmed the on-chain
+   * transition (deposit / activate_campaign). It still validates the transition
+   * and writes the audit trail.
+   */
+  async syncStateFromChain(
+    campaignId: string,
+    state: SolanaCampaignState,
+    callerRole?: string,
+    triggeredBy?: string,
+  ): Promise<void> {
+    if (!SOLANA_CAMPAIGN_STATES.includes(state)) {
+      throw new Error(`Invalid state "${state}". Valid states: ${SOLANA_CAMPAIGN_STATES.join(', ')}`);
+    }
+
+    const campaign = await this.solanaCampaignRepository.findOne({
+      where: {campaignId},
+    });
+
+    if (!campaign) {
+      throw new Error(`Solana campaign "${campaignId}" not found`);
+    }
+
+    const previousState = campaign.state as SolanaCampaignState;
+    if (previousState === state) {
+      return;
+    }
+
+    this.validateStateTransition(previousState, state);
+
+    await this.solanaCampaignRepository.updateById(campaign.id, {
+      state,
+      updatedAt: new Date(),
+    });
+
+    await this.solanaTxService.logStateTransition({
+      entityType: 'campaign',
+      entityId: campaignId,
+      previousState,
+      newState: state,
+      triggeredBy: triggeredBy ?? 'system',
+      triggerRole: callerRole ?? 'system',
+      metadata: {
+        campaignName: campaign.name,
+        projectId: campaign.projectId,
+        source: 'on-chain',
+      },
+    });
+  }
+
   private validateStateTransition(current: SolanaCampaignState, next: SolanaCampaignState): void {
     // Canonical transitions — must match CampaignState in
     // programs/cattle_platform/src/state.rs (program is the source of truth).

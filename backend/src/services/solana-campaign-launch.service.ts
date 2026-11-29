@@ -405,8 +405,10 @@ export class SolanaCampaignLaunchService {
           await this.waitForState(campaignId, 'active', 30000);
         }
 
-        // Update DB state to active
-        await this.solanaCampaignService.updateState(campaignId, 'active', callerRole, triggeredBy);
+        // Mirror the confirmed on-chain activation into the DB. updateState()
+        // blocks direct transitions to `active` (it points callers to this
+        // launch flow), so use syncStateFromChain here.
+        await this.solanaCampaignService.syncStateFromChain(campaignId, 'active', callerRole, triggeredBy);
 
         newDbState = 'active';
       } catch (error: unknown) {
@@ -420,7 +422,7 @@ export class SolanaCampaignLaunchService {
       newDbState = this.mapOnChainState(currentOnChain.state);
       // Update DB to match on-chain if it progressed
       if (newDbState !== previousDbState) {
-        await this.solanaCampaignService.updateState(campaignId, newDbState, callerRole, triggeredBy);
+        await this.solanaCampaignService.syncStateFromChain(campaignId, newDbState, callerRole, triggeredBy);
       }
     }
 
@@ -660,8 +662,8 @@ export class SolanaCampaignLaunchService {
     const type = String(meta.type ?? '')
       .trim()
       .toLowerCase();
-    if (kind === 'meme-launch') return true;
-    if (type === 'meme-launch') return true;
-    return false;
+    // The admin wizard tags the campaign `meme-launch`; the project and the
+    // public meme endpoints use `meme`. Accept both.
+    return ['meme-launch', 'meme'].includes(kind) || ['meme-launch', 'meme'].includes(type);
   }
 }

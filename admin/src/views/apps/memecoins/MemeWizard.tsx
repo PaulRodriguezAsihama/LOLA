@@ -67,6 +67,7 @@ const MemeWizard = () => {
   const [authority, setAuthority] = useState('')
   const [launchedSlug, setLaunchedSlug] = useState<string | null>(null)
   const [launchedProjectId, setLaunchedProjectId] = useState<string | null>(null)
+  const [launchedCampaignId, setLaunchedCampaignId] = useState<string | null>(null)
   const [launchedSupply, setLaunchedSupply] = useState<number | null>(null)
   const [mintAddress, setMintAddress] = useState<string | null>(null)
   const [mintStatus, setMintStatus] = useState<string | null>(null)
@@ -194,7 +195,8 @@ const MemeWizard = () => {
         herdAvgPriceUsd: MEME_DEFAULTS.herdAvgPriceUsd,
       },
       {
-        onSuccess: ({project}) => {
+        onSuccess: ({project, campaign}) => {
+          setLaunchedCampaignId(campaign.campaignId)
           setLaunchedSlug(project.symbol)
           setLaunchedProjectId(project.projectId)
           setLaunchedSupply(Number(data.supply))
@@ -407,7 +409,7 @@ const MemeWizard = () => {
                           control={control}
                           rules={{ required: 'Requerido', validate: v => (Number(v) >= 0 && Number(v) <= 100) || 'Entre 0 y 100' }}
                           render={({ field }) => (
-                            <TextField {...field} fullWidth type='number' label='Colateral (% de la meta)' error={!!errors.collateralPct} helperText={errors.collateralPct?.message || 'Default: 20%'} />
+                            <TextField {...field} fullWidth type='number' label='Colateral (% de la meta)' error={!!errors.collateralPct} helperText={errors.collateralPct?.message || 'Default: 20%. 0 = sin colateral'} />
                           )}
                         />
                       </Grid>
@@ -485,7 +487,8 @@ const MemeWizard = () => {
                         Se creará el proyecto SPL <strong>{watched.symbol?.toUpperCase()}</strong> y su
                         campaña de <strong>${watched.goalUsd}</strong> a{' '}
                         <strong>{watched.durationDays} días</strong> con soft cap $
-                        {watched.softCapUsd} y colateral {watched.collateralPct}%. Decimals:{' '}
+                        {watched.softCapUsd} y{' '}
+                        {Number(watched.collateralPct) === 0 ? 'sin colateral' : `colateral ${watched.collateralPct}%`}. Decimals:{' '}
                         {MEME_DEFAULTS.decimals}.
                       </Alert>
                       {launchedSlug ? (
@@ -493,7 +496,9 @@ const MemeWizard = () => {
                           <Alert severity='success'>
                             ¡Proyecto y campaña creados! La campaña queda en estado <strong>Borrador (draft)</strong>.
                             <br />
-                            Debes ir al panel de lanzamiento para depositar el colateral y activar la campaña.
+                            {Number(watched.collateralPct) === 0
+                              ? 'Debes ir al panel de lanzamiento para activar la campaña (no requiere colateral).'
+                              : 'Debes ir al panel de lanzamiento para depositar el colateral y activar la campaña.'}
                           </Alert>
                           <Box mt={2}>
                             {isMinting ? (
@@ -533,7 +538,7 @@ const MemeWizard = () => {
                           </Box>
                           <Box mt={2} display='flex' gap={2} flexWrap='wrap'>
                             <Link
-                              href={`/dashboards/solana-campaigns/${launchedProjectId}`}
+                              href={`/dashboards/solana-campaigns/${launchedCampaignId}`}
                               variant='body2'
                               color='primary'
                               sx={{ textDecoration: 'underline', cursor: 'pointer' }}
@@ -556,7 +561,8 @@ const MemeWizard = () => {
                         <Typography variant='body2' color='text.secondary'>
                           Al lanzar, el backend crea proyecto + campaña on-chain (devnet) y deja la
                           campaña en estado <strong>Borrador</strong>. Luego debes usar el panel
-                          "Gestionar lanzamiento" para depositar colateral y activar la campaña.
+                          "Gestionar lanzamiento" para{' '}
+                          {Number(watched.collateralPct) === 0 ? 'activarla (sin colateral).' : 'depositar colateral y activar la campaña.'}
                         </Typography>
                       )}
                     </Grid>
