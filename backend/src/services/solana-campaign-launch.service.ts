@@ -1,8 +1,14 @@
 import {inject, BindingScope, injectable} from '@loopback/core';
 import {repository} from '@loopback/repository';
+import {HttpErrors} from '@loopback/rest';
 import {SolanaCampaignRepository, SolanaCollateralRepository} from '../repositories';
 import {SolanaCampaign} from '../models';
-import {SolanaCampaignService, SolanaCampaignState, SOLANA_CAMPAIGN_STATES} from './solana-campaign.service';
+import {
+  isMemeCampaignMetadata,
+  SolanaCampaignService,
+  SolanaCampaignState,
+  SOLANA_CAMPAIGN_STATES,
+} from './solana-campaign.service';
 import {SolanaCollateralService, DepositCollateralInput} from './solana-collateral.service';
 import {SolanaAnchorClientService} from '../solana/anchor-client.service';
 import {SolanaPdaService} from './solana-pda.service';
@@ -233,6 +239,14 @@ export class SolanaCampaignLaunchService {
       blockers.push(`Project mint PDA for ${campaign.projectId} does not exist on-chain`);
     }
 
+    // Project tokens must be backed by collateral; only memecoins may launch with 0.
+    // (The program itself accepts collateral_amount == 0 for any campaign.)
+    if (required === 0 && !this.isMemeLaunchCampaign(campaign)) {
+      blockers.push(
+        'Esta campaña no es una memecoin y tiene colateral 0 on-chain: los tokens de proyecto requieren colateral.',
+      );
+    }
+
     // Allow zero-collateral meme launches to skip collateral deposit/activation blockers
     const isMemeZeroCollateral = this.isMemeLaunchCampaign(campaign) && required === 0;
     if (isMemeZeroCollateral) {
@@ -346,6 +360,14 @@ export class SolanaCampaignLaunchService {
         errors: [],
         lastSyncedAt: new Date().toISOString(),
       };
+    }
+
+    // Respect the preflight. Blockers used to be advisory (only the admin button
+    // honoured them), so POST /launch could bypass rules such as the collateral one.
+    if (!preflight.canLaunch) {
+      throw new HttpErrors.UnprocessableEntity(
+        `No se puede lanzar la campaña: ${preflight.blockers.join('; ')}`,
+      );
     }
 
     // Step 1: Deposit remaining collateral if needed
@@ -655,15 +677,6 @@ export class SolanaCampaignLaunchService {
   }
 
   private isMemeLaunchCampaign(campaign: SolanaCampaign | any): boolean {
-    const meta = (campaign.metadata as Record<string, unknown>) ?? {};
-    const kind = String(meta.kind ?? '')
-      .trim()
-      .toLowerCase();
-    const type = String(meta.type ?? '')
-      .trim()
-      .toLowerCase();
-    // The admin wizard tags the campaign `meme-launch`; the project and the
-    // public meme endpoints use `meme`. Accept both.
-    return ['meme-launch', 'meme'].includes(kind) || ['meme-launch', 'meme'].includes(type);
+    return isMemeCampaignMetadata(campaign?.metadata);
   }
 }

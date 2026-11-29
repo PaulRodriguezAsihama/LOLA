@@ -1,5 +1,6 @@
 import {inject, BindingScope, injectable} from '@loopback/core';
 import {repository} from '@loopback/repository';
+import {HttpErrors} from '@loopback/rest';
 import {SolanaCampaign} from '../models';
 import {SOLANA_CAMPAIGN_STATES, SolanaCampaignState} from '../models/solana-campaign.model';
 import {SolanaCampaignRepository, SolanaProjectRepository} from '../repositories';
@@ -36,6 +37,18 @@ export type CreateSolanaCampaignInput = {
   isTest?: boolean;
 };
 
+/**
+ * Memecoins are the only campaigns allowed to run without collateral; project
+ * tokens must always be backed by it. The admin wizard tags meme campaigns
+ * `meme-launch` and meme projects `meme`, so both count.
+ */
+export function isMemeCampaignMetadata(metadata: unknown): boolean {
+  const meta = (metadata ?? {}) as Record<string, unknown>;
+  const norm = (v: unknown) => String(v ?? '').trim().toLowerCase();
+  const memeKinds = ['meme', 'meme-launch'];
+  return memeKinds.includes(norm(meta.kind)) || memeKinds.includes(norm(meta.type));
+}
+
 @injectable({scope: BindingScope.TRANSIENT})
 export class SolanaCampaignService {
   constructor(
@@ -61,6 +74,7 @@ export class SolanaCampaignService {
     this.validateDates(input.startDate, input.endDate);
     this.validateAuthority(input.authority);
     this.validatePlatformId(input.platformId);
+    this.validateCollateralRule(input);
 
     // Check permissions if caller role is provided
     if (callerRole) {
@@ -336,6 +350,26 @@ export class SolanaCampaignService {
       throw new Error(
         `Invalid state transition from "${current}" to "${next}". ` +
           `Allowed transitions from "${current}": ${(allowed ?? []).join(', ') || 'none'}`,
+      );
+    }
+  }
+
+  /**
+   * Only memecoins may have 0 collateral. `undefined` is still allowed: that is
+   * the DB-only creation used by the generic admin form and the E2E, where the
+   * collateral is deposited afterwards via /solana-collateral/deposit.
+   */
+  private validateCollateralRule(input: CreateSolanaCampaignInput): void {
+    const amount = input.collateralAmount;
+    if (amount === undefined) {
+      return;
+    }
+    if (!Number.isFinite(amount) || amount < 0) {
+      throw new HttpErrors.UnprocessableEntity('collateralAmount debe ser un número mayor o igual a 0');
+    }
+    if (amount === 0 && !isMemeCampaignMetadata(input.metadata)) {
+      throw new HttpErrors.UnprocessableEntity(
+        'Esta campaña requiere colateral: solo las memecoins (metadata.kind "meme" o "meme-launch") pueden tener colateral 0.',
       );
     }
   }

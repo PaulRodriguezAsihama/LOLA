@@ -661,6 +661,14 @@ export class ProjectController {
       });
     }
 
+    // Project tokens must be backed by collateral (same rule SolanaPublishService enforces).
+    const collateralAmount = Math.floor((campaigns[0].warranty ?? 0) * (campaigns[0].fundraisingGoal ?? 0) / 100);
+    if (!(collateralAmount > 0)) {
+      errors.push({
+        message: 'La campaña necesita una garantía (colateral) mayor a 0: los tokens de proyecto requieren colateral'
+      });
+    }
+
     if (errors.length > 0) {
       resp.status(422).send(errors);
       return;
