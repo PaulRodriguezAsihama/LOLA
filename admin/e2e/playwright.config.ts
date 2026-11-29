@@ -1,8 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
 import path from 'path';
-import { readFileSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
 
-const envContent = readFileSync(path.resolve(__dirname, '.env'), 'utf-8');
+// e2e/.env is optional: locally it holds the test config; in CI the same
+// variables come from the workflow environment and secrets.
+const envFile = path.resolve(__dirname, '.env');
+const envContent = existsSync(envFile) ? readFileSync(envFile, 'utf-8') : '';
 for (const line of envContent.split('\n')) {
   const trimmed = line.trim();
   if (!trimmed || trimmed.startsWith('#')) continue;
