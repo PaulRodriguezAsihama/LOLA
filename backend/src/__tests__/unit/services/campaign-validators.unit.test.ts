@@ -270,22 +270,28 @@ describe('SolanaCampaignService — Validators & State Transitions (unit)', () =
       } as SolanaCampaign;
     }
 
-    it('allows draft → collateral_pending', async () => {
+    // draft → collateral_pending / active are valid transitions, but they must go
+    // through POST /solana-campaigns/{id}/launch (collateral + on-chain activation).
+    it('blocks direct draft → collateral_pending (must use /launch)', async () => {
       const {service, campaignRepository} = createMockServices();
       (campaignRepository.findOne as sinon.SinonStub).resolves(makeCampaign('draft'));
       (campaignRepository.updateById as sinon.SinonStub).resolves();
 
-      await service.updateState('test-cid', 'collateral_pending');
-      expect((campaignRepository.updateById as sinon.SinonStub).calledOnce).to.equal(true);
+      await expect(
+        service.updateState('test-cid', 'collateral_pending'),
+      ).to.be.rejectedWith(/launch/i);
+      expect((campaignRepository.updateById as sinon.SinonStub).called).to.equal(false);
     });
 
-    it('allows draft → active', async () => {
+    it('blocks direct draft → active (must use /launch)', async () => {
       const {service, campaignRepository} = createMockServices();
       (campaignRepository.findOne as sinon.SinonStub).resolves(makeCampaign('draft'));
       (campaignRepository.updateById as sinon.SinonStub).resolves();
 
-      await service.updateState('test-cid', 'active');
-      expect((campaignRepository.updateById as sinon.SinonStub).calledOnce).to.equal(true);
+      await expect(
+        service.updateState('test-cid', 'active'),
+      ).to.be.rejectedWith(/launch/i);
+      expect((campaignRepository.updateById as sinon.SinonStub).called).to.equal(false);
     });
 
     it('allows draft → cancelled', async () => {
@@ -537,7 +543,7 @@ describe('SolanaCampaignService — Validators & State Transitions (unit)', () =
   });
 
   describe('Collateral Pending Flow', () => {
-    it('allows collateral_pending → active', async () => {
+    it('blocks direct collateral_pending → active (must use /launch)', async () => {
       const {service, campaignRepository} = createMockServices();
       (campaignRepository.findOne as sinon.SinonStub).resolves({
         id: 'camp-1',
@@ -546,8 +552,10 @@ describe('SolanaCampaignService — Validators & State Transitions (unit)', () =
       } as SolanaCampaign);
       (campaignRepository.updateById as sinon.SinonStub).resolves();
 
-      await service.updateState('test-cid', 'active');
-      expect((campaignRepository.updateById as sinon.SinonStub).calledOnce).to.equal(true);
+      await expect(
+        service.updateState('test-cid', 'active'),
+      ).to.be.rejectedWith(/launch/i);
+      expect((campaignRepository.updateById as sinon.SinonStub).called).to.equal(false);
     });
 
     it('allows collateral_pending → cancelled', async () => {

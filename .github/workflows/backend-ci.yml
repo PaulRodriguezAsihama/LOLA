@@ -1,0 +1,86 @@
+name: Backend CI
+
+# Compila el backend, migra el esquema en un Postgres limpio y corre los tests
+# unitarios. No necesita secretos ni Solana, así que puede correr en cada PR.
+on:
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'postgres-init/**'
+      - '.github/workflows/backend-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - 'postgres-init/**'
+      - '.github/workflows/backend-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build + tests unitarios
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: potosi
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    env:
+      DB_HOST: localhost
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASS: postgres
+      DB_NAME: potosi
+      # Solo para CI: firma JWT de los tests, no es un secreto real.
+      TOKEN_SECRET: ci-only-not-a-secret
+      TOKEN_EXPIRES_IN: 3600
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      # Igual que docker-compose: postgres-init crea la extensión uuid-ossp,
+      # que el esquema necesita para uuid_generate_v4().
+      - name: Inicializar Postgres (postgres-init)
+        run: psql -v ON_ERROR_STOP=1 -f ../postgres-init/01-init.sql
+        env:
+          PGHOST: localhost
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          PGDATABASE: potosi
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Compilar
+        run: npm run build
+
+      - name: Migrar esquema
+        run: node dist/migrate
+
+      - name: Tests unitarios
+        run: npx lb-mocha --allow-console-logs "dist/__tests__/unit/**/*.js" --timeout 15000
