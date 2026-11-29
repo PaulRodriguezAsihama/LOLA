@@ -98,3 +98,8 @@ body {
     animation: none;
   }
 }
+/* Pollar modals (login, confirmation, balance) open above MUI's AppBar,
+   Drawer and Modal (z-index 1100-1300). Pollar's default is 50. */
+.pollar-overlay {
+  --pollar-overlay-z-index: 1400;
+}

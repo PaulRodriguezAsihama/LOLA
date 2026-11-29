@@ -109,7 +109,12 @@ NEXTAUTH_SECRET=dev-secret-change-in-production
 ```bash
 NEXT_PUBLIC_REST_API_ENDPOINT="http://localhost:5011/"
 # NEXT_PUBLIC_SOLANA_RPC_URL="https://api.devnet.solana.com"   # opcional
+# NEXT_PUBLIC_POLLAR_API_KEY="pub_testnet_..."                 # opcional, ver docs/POLLAR.md
 ```
+
+Con `NEXT_PUBLIC_POLLAR_API_KEY` la web ofrece, además de Phantom, entrar con email o Google
+y comprar con una billetera Solana de Pollar. La configuración del dashboard está en
+[docs/POLLAR.md](docs/POLLAR.md).
 
 ---
 

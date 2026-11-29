@@ -11,6 +11,7 @@ import CircularProgress from '@mui/material/CircularProgress'
 import { Transaction } from '@solana/web3.js'
 import { useWallet } from '@/hooks/useWallet'
 import { useSolanaWallet } from '@/contexts/SolanaWalletProvider'
+import { usePollarWallet } from '@/contexts/PollarWalletProvider'
 import { memeClient, ApiError } from '@/lib/memeClient'
 import type { MemeTokenSummary } from '@/lib/memeClient'
 import { formatUsd } from '@/lib/format'
@@ -60,6 +61,12 @@ function base64ToUint8Array(b64: string): Uint8Array {
   return Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))
 }
 
+function newIdempotencyKey(): string {
+  return typeof crypto !== 'undefined' && 'randomUUID' in crypto
+    ? crypto.randomUUID()
+    : `${Date.now()}-${Math.random().toString(36).slice(2)}`
+}
+
 export function BuyCard({
   meme,
   onInvested,
@@ -67,8 +74,9 @@ export function BuyCard({
   meme: MemeTokenSummary | null
   onInvested: () => void
 }) {
-  const { isConnected, connectWallet } = useWallet()
-  const { publicKey, connecting, signTransaction, connection } = useSolanaWallet()
+  const { isConnected, connectWallet, address, method } = useWallet()
+  const { connecting, signTransaction, connection } = useSolanaWallet()
+  const pollar = usePollarWallet()
   const [amountUsd, setAmountUsd] = useState<number>(100)
   const [busy, setBusy] = useState(false)
   const [stage, setStage] = useState<string | null>(null)
@@ -94,33 +102,58 @@ export function BuyCard({
     }
   }
 
+  /** Phantom: sign the backend-built transaction and broadcast it ourselves. */
+  const sendWithPhantom = async (tx: Transaction): Promise<string> => {
+    setStage('firmando con Phantom…')
+    const signed = await signTransaction(tx)
+    if (!signed) {
+      throw new Error('Firma rechazada o no soportada por la wallet.')
+    }
+
+    setStage('enviando a la red Solana…')
+    const signature = await connection.sendRawTransaction(signed.serialize(), {
+      skipPreflight: false,
+      maxRetries: 3,
+    })
+    await connection.confirmTransaction(signature, 'confirmed')
+    return signature
+  }
+
+  /**
+   * Pollar: send the same program instructions from the user's Pollar wallet.
+   * Pollar compiles its own transaction (fee payer, compute budget, blockhash),
+   * so only the instructions of the backend-built one are used.
+   */
+  const sendWithPollar = async (tx: Transaction): Promise<string> => {
+    setStage('confirma y firma en Pollar…')
+    const { signature, confirmed } = await pollar.callProgram(tx.instructions, newIdempotencyKey())
+    if (!confirmed) {
+      setStage('esperando confirmación de la red Solana…')
+    }
+    // The backend reads the tx with commitment "confirmed": make sure it is there.
+    const status = await connection.confirmTransaction(signature, 'confirmed')
+    if (status.value.err) {
+      throw new Error('La transacción falló on-chain.')
+    }
+    return signature
+  }
+
   const handleBuy = async () => {
-    if (!meme || !publicKey) return
+    if (!meme || !address || !method) return
     setError(null)
     setSuccess(null)
     setBusy(true)
     try {
       setStage('construyendo transacción…')
-      const { txData } = await memeClient.buildTx(meme.symbol, publicKey, amountUsd)
-
-      setStage('firmando con Phantom…')
+      const { txData } = await memeClient.buildTx(meme.symbol, address, amountUsd)
       const tx = Transaction.from(base64ToUint8Array(txData))
-      const signed = await signTransaction(tx)
-      if (!signed) {
-        throw new Error('Firma rechazada o no soportada por la wallet.')
-      }
 
-      setStage('enviando a la red Solana…')
-      const signature = await connection.sendRawTransaction(signed.serialize(), {
-        skipPreflight: false,
-        maxRetries: 3,
-      })
-      await connection.confirmTransaction(signature, 'confirmed')
+      const signature = method === 'pollar' ? await sendWithPollar(tx) : await sendWithPhantom(tx)
 
       setStage('verificando on-chain…')
       await memeClient.invest({
         symbol: meme.symbol,
-        investor: publicKey,
+        investor: address,
         amountUsd,
         txSignature: signature,
       })
@@ -156,10 +189,16 @@ export function BuyCard({
           : 'Precio fijo durante toda la campaña'}
       </Typography>
 
-      {!isConnected ? (
+      {!isConnected && pollar.isAuthenticated ? (
+        <Alert severity="info" icon={<CircularProgress size={18} />} sx={{ borderRadius: 3 }}>
+          Sesión iniciada con Pollar. Estamos creando tu billetera Solana…
+        </Alert>
+      ) : !isConnected ? (
         <>
           <Alert severity="info" sx={{ mb: 2, borderRadius: 3 }}>
-            Conecta tu wallet Phantom para participar en la ronda de venta.
+            {pollar.enabled
+              ? 'Conecta Phantom o entra con tu email para participar en la ronda de venta.'
+              : 'Conecta tu wallet Phantom para participar en la ronda de venta.'}
           </Alert>
           <Button
             fullWidth
@@ -172,11 +211,29 @@ export function BuyCard({
           >
             {connecting ? 'Conectando…' : 'Connect Phantom'}
           </Button>
+          {pollar.enabled && (
+            <Button
+              fullWidth
+              variant="outlined"
+              size="large"
+              onClick={pollar.login}
+              startIcon={<span>✉️</span>}
+              sx={{ mt: 1.5, py: 1.5, fontSize: 16, borderColor: 'var(--mem-line)', color: 'var(--mem-ink)' }}
+            >
+              Entrar con email o Google
+            </Button>
+          )}
           <Typography variant="caption" sx={{ display: 'block', mt: 2, color: 'var(--mem-muted)', textAlign: 'center' }}>
-            No tienes Phantom?{' '}
-            <a href="https://phantom.app/" target="_blank" rel="noreferrer" style={{ fontWeight: 800 }}>
-              Descárgalo aquí →
-            </a>
+            {pollar.enabled ? (
+              <>Sin Phantom: Pollar te crea una billetera Solana con tu email, sin instalar nada.</>
+            ) : (
+              <>
+                No tienes Phantom?{' '}
+                <a href="https://phantom.app/" target="_blank" rel="noreferrer" style={{ fontWeight: 800 }}>
+                  Descárgalo aquí →
+                </a>
+              </>
+            )}
           </Typography>
         </>
       ) : !buyable ? (
@@ -240,8 +297,19 @@ export function BuyCard({
             {busy ? (stage ?? 'Procesando…') : `Invest ${formatUsd(amountUsd)}`}
           </Button>
 
+          {method === 'pollar' && (
+            <Button
+              fullWidth
+              size="small"
+              onClick={pollar.openBalance}
+              sx={{ mt: 1.5, color: 'var(--mem-ink)', fontWeight: 700 }}
+            >
+              Ver saldo de mi billetera Pollar
+            </Button>
+          )}
+
           <Typography variant="caption" sx={{ display: 'block', mt: 2, color: 'var(--mem-muted)', textAlign: 'center' }}>
-            Inversión vía Phantom · la TX se verifica on-chain · sin intercambio (AMM) en Fase 1.
+            Inversión vía {method === 'pollar' ? 'Pollar' : 'Phantom'} · la TX se verifica on-chain · sin intercambio (AMM) en Fase 1.
           </Typography>
         </>
       )}
