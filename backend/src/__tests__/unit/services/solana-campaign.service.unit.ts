@@ -171,7 +171,9 @@ describe('SolanaCampaignService (unit)', () => {
       ).to.be.rejectedWith(/not active/i);
     });
 
-    it('rejects creation when campaign already exists', async () => {
+    // create() is idempotent: if the campaign already exists (and its on-chain
+    // tx was recorded) it returns the existing record instead of failing.
+    it('returns the existing campaign when it already exists (idempotent)', async () => {
       const {service, projectRepository, templateService, campaignRepository} = createMockServices();
 
       (projectRepository.findOne as sinon.SinonStub).resolves({
@@ -181,13 +183,16 @@ describe('SolanaCampaignService (unit)', () => {
         templateId: 'equity_campaign',
         status: 'active',
       });
-      (campaignRepository.findOne as sinon.SinonStub).resolves({
+      const existing = {
         campaignId: 'existing-cid',
-      } as SolanaCampaign);
+        metadata: {onChainTx: 'existing-signature'},
+      } as unknown as SolanaCampaign;
+      (campaignRepository.findOne as sinon.SinonStub).resolves(existing);
 
-      await expect(
-        service.create(validInput),
-      ).to.be.rejectedWith(/already exists/);
+      const result = await service.create(validInput);
+
+      expect(result).to.equal(existing);
+      expect((campaignRepository.create as sinon.SinonStub).called).to.equal(false);
     });
 
     it('rejects empty name', async () => {
@@ -339,6 +344,8 @@ describe('SolanaCampaignService (unit)', () => {
   describe('updateState', () => {
     it('updates state when campaign exists and transition is valid', async () => {
       const {service, campaignRepository} = createMockServices();
+      // draft → active must go through /launch, so use a transition that
+      // updateState still performs directly.
       const campaign = {
         id: 'camp-1',
         campaignId: 'test-cid',
@@ -348,12 +355,12 @@ describe('SolanaCampaignService (unit)', () => {
       (campaignRepository.findOne as sinon.SinonStub).resolves(campaign);
       (campaignRepository.updateById as sinon.SinonStub).resolves();
 
-      await service.updateState('test-cid', 'active');
+      await service.updateState('test-cid', 'cancelled');
 
       expect(
         (campaignRepository.updateById as sinon.SinonStub).calledWith(
           'camp-1',
-          sinon.match({state: 'active'}),
+          sinon.match({state: 'cancelled'}),
         ),
       ).to.equal(true);
     });

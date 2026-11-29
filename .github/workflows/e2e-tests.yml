@@ -77,6 +77,7 @@ jobs:
 
       - name: Start backend
         run: |
+          PGPASSWORD=postgres123 psql -h localhost -U postgres -d potosi -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/postgres-init/01-init.sql"
           node dist/migrate
           node dist/index.js &
           sleep 5
@@ -160,6 +161,7 @@ jobs:
           cd backend
           npm ci
           npm run build
+          PGPASSWORD=postgres123 psql -h localhost -U postgres -d potosi -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/postgres-init/01-init.sql"
           node dist/migrate
           node dist/index.js &
           sleep 5
@@ -240,6 +242,7 @@ jobs:
           cd backend
           npm ci
           npm run build
+          PGPASSWORD=postgres123 psql -h localhost -U postgres -d potosi -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/postgres-init/01-init.sql"
           node dist/migrate
           node dist/index.js &
           sleep 5
