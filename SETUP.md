@@ -198,19 +198,24 @@ npm run dev                     # → http://localhost:3001
 El backend **no crea el superusuario automáticamente**. Crea el primero así:
 
 ```bash
-# Nativo
-cd backend && node scripts/create-superuser.js
+# Nativo (requiere haber compilado: npm run build)
+cd backend && node dist/scripts/create-superadmin
 
 # Docker
-docker exec -it cattletoken-backend node scripts/create-superuser.js
+docker exec -it cattletoken-backend node dist/scripts/create-superadmin
 ```
 
 Genera:
 
-- **Email:** `super@cattletoken.local`
-- **Password:** `SuperAdmin2024!`
+- **Email:** `super@cattletoken.local` (o el valor de `SUPERADMIN_EMAIL`)
+- **Password:** la de `SUPERADMIN_PASSWORD`; si no la defines, el script genera una aleatoria y la muestra **una sola vez** en consola.
 
-> Cambia esa password en `backend/scripts/create-superuser.js` antes de ir a producción.
+```bash
+# Ejemplo con contraseña elegida
+docker exec -it -e SUPERADMIN_PASSWORD='tu-clave' cattletoken-backend node dist/scripts/create-superadmin
+```
+
+> El repositorio es público: no escribas contraseñas en el código ni en este archivo.
 
 ---
 
@@ -286,9 +291,9 @@ cd admin   && ./node_modules/.bin/tsc --noEmit 2>&1 | grep -E "meme|useParams"
 cd web     && ./node_modules/.bin/tsc --noEmit
 
 # ── Superuser ────────────────────────────────────────────
-cd backend && node scripts/create-superuser.js
+cd backend && node dist/scripts/create-superadmin
 # o
-docker exec -it cattletoken-backend node scripts/create-superuser.js
+docker exec -it cattletoken-backend node dist/scripts/create-superadmin
 
 # ── Comprobaciones ───────────────────────────────────────
 curl http://localhost:5011/ping
