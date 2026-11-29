@@ -297,6 +297,9 @@ export class UserController {
   }
 
   @authenticate('jwt')
+  @authorize({
+    allowedRoles: [UserRole.ADM, UserRole.SUPER],
+  })
   @get('/users/count', {
     summary: 'To get quantity of users related a filter',
     responses: qUsers,
@@ -313,6 +316,11 @@ export class UserController {
     @param.path.string('id') id: string,
     @param.filter(User, {exclude: 'where'}) filter?: FilterExcludingWhere<User>,
   ): Promise<User> {
+    // A regular user may only read their own record; ADM/SUPER may read any.
+    const isStaff = this.user?.role === UserRole.ADM || this.user?.role === UserRole.SUPER;
+    if (!isStaff && this.user?.[securityId] !== id) {
+      throw new HttpErrors.Forbidden('Access denied');
+    }
     return this.userRepository.findById(id, filter);
   }
 
@@ -346,7 +354,8 @@ export class UserController {
         'application/json': {
           schema: getModelSchemaRef(User, {
             partial: true,
-            exclude: ['id', 'role', 'emailVerified'],
+            // `blocked` is staff-only: a blocked user must not unblock themselves.
+            exclude: ['id', 'role', 'emailVerified', 'blocked'],
           }),
         },
       },
@@ -384,6 +393,17 @@ export class UserController {
     })
     user: User,
   ): Promise<Object> {
+    // Only SUPER may change roles (otherwise an ADM could promote itself), and
+    // an ADM may not edit a SUPER account (e.g. change its email to take it over).
+    if (this.user?.role !== UserRole.SUPER) {
+      if (user.role !== undefined) {
+        throw new HttpErrors.Forbidden('Only SUPER can change user roles');
+      }
+      const target = await this.userRepository.findById(id, {fields: {id: true, role: true}});
+      if (target.role === UserRole.SUPER) {
+        throw new HttpErrors.Forbidden('Access denied');
+      }
+    }
     try {
       await this.userRepository.updateById(id, user);
       return {};
