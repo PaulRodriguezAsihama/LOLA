@@ -6,6 +6,9 @@ import {User, UserWithRelations} from './user.model';
   description: 'User credential model where the credentials are stored',
   settings: {
     forceId: false,
+    // Never serialize the bcrypt hash in API responses (including `include`
+    // of the `userCredentials` relation). Code can still read `.password`.
+    hiddenProperties: ['password'],
     foreignKeys: {
       user: {
         name: 'fk_user',
