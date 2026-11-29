@@ -10,8 +10,20 @@ export type CollateralState = typeof COLLATERAL_STATES[number];
     forceId: false,
     allowExtendedOperators: true,
     indexes: {
-      uniqueDepositId: {keys: {depositId: 1}, unique: true},
+      uniqueDepositId: {keys: {depositId: 1}, options: {unique: true}},
       campaignDeposits: {keys: {campaignId: 1, status: 1}},
+      // One on-chain transaction backs at most one deposit (NULLs allowed).
+      uniqueCollateralTxSignature: {keys: {txSignature: 1}, options: {unique: true}},
+    },
+    // Declared here (not only in SQL) so LoopBack's autoupdate keeps it: it drops
+    // FKs and indexes that the models do not declare.
+    foreignKeys: {
+      campaign: {
+        name: 'solanacollateral_campaignid_fkey',
+        entity: 'SolanaCampaign',
+        entityKey: 'campaignid',
+        foreignKey: 'campaignid',
+      },
     },
   },
 })

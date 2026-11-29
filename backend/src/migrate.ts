@@ -1,4 +1,11 @@
+import {juggler} from '@loopback/repository';
 import {CattleTokenApplication} from './application';
+import {
+  dropAllForeignKeys,
+  findDuplicateBusinessKeys,
+  findOrphanRows,
+  runSqlMigrations,
+} from './migrations/sql-migrations';
 import {CountryRepository} from './repositories';
 import countries from './seed-data/forProd/countries.json';
 
@@ -8,6 +15,27 @@ export async function migrate(args: string[]) {
 
   const app = new CattleTokenApplication();
   await app.boot();
+  const ds = await app.get<juggler.DataSource>('datasources.pg');
+
+  if (existingSchema === 'alter') {
+    // autoupdate makes the business keys UNIQUE and adds foreign keys between
+    // them; explain bad rows clearly instead of failing with a raw Postgres error.
+    const problems = [...(await findDuplicateBusinessKeys(ds)), ...(await findOrphanRows(ds))];
+    if (problems.length > 0) {
+      console.error(
+        'No se puede migrar: hay filas repetidas o huérfanas en las tablas de Solana.\n  - ' +
+          problems.join('\n  - ') +
+          '\nCorrige o borra esas filas (o usa `node dist/migrate --rebuild` en una base de desarrollo) y vuelve a migrar.',
+      );
+      process.exit(1);
+    }
+  } else {
+    // --rebuild drops and recreates the model tables: remove the FKs that would
+    // block those DROPs, and forget applied SQL migrations so they replay.
+    await dropAllForeignKeys(ds);
+    await ds.execute('DROP TABLE IF EXISTS schema_migrations');
+  }
+
   await app.migrateSchema({
     existingSchema, models: [
       'FileStorage',
@@ -50,6 +78,9 @@ export async function migrate(args: string[]) {
       'SolanaTx'
     ]
   });
+
+  // What autoupdate cannot express (CHECK constraints, data changes).
+  await runSqlMigrations(ds);
 
   if (process.env.SEED_LOCAL_COUNTRIES === 'true') {
     const countryRepository = await app.getRepository(CountryRepository);

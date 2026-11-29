@@ -6,7 +6,7 @@ import {del, get, HttpErrors, param, patch, post, Request, requestBody, Response
 import {SecurityBindings, securityId, UserProfile} from '@loopback/security';
 import {PublicKey} from '@solana/web3.js';
 import moment from 'moment';
-import {deleteProjectsById} from '../__tests__/helpers/project.helpers';
+import {deleteProjectsById} from '../utils/project-deletion';
 import {ProjectState, UserRole} from '../enums';
 import {Audit, FileStorage, Project} from '../models';
 import {CampaignRepository, ColorPaletteRepository, CompanyRepository, FontRepository, LocationRepository, ProjectFileStorageRepository, ProjectRepository, TokenRepository, UserRepository} from '../repositories';
@@ -716,7 +716,7 @@ export class ProjectController {
     });
 
     try {
-      await deleteProjectsById([id], transaction);
+      await deleteProjectsById(this.projectRepository.dataSource, [id], transaction);
       if (filesToDelete.length > 0) {
         await this.localStorageService.deleteFiles(filesToDelete, transaction);
       }
@@ -742,7 +742,7 @@ export class ProjectController {
     });
 
     try {
-      await deleteProjectsById([id], transaction);
+      await deleteProjectsById(this.projectRepository.dataSource, [id], transaction);
       if (filesToDelete.length > 0) {
         await this.localStorageService.deleteFiles(filesToDelete, transaction);
       }

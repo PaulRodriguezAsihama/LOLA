@@ -12,7 +12,7 @@ import {TimeStamp} from './time-stamp.model';
           policyId: 1,
           version: 1,
         },
-        unique: true,
+        options: {unique: true},
       },
     },
   },

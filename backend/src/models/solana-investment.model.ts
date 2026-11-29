@@ -10,9 +10,21 @@ export type InvestmentState = typeof INVESTMENT_STATES[number];
     forceId: false,
     allowExtendedOperators: true,
     indexes: {
-      uniqueInvestmentId: {keys: {investmentId: 1}, unique: true},
+      uniqueInvestmentId: {keys: {investmentId: 1}, options: {unique: true}},
       campaignInvestments: {keys: {campaignId: 1, status: 1}},
       investorPositions: {keys: {investor: 1, status: 1}},
+      // One on-chain transaction backs at most one investment (NULLs allowed).
+      uniqueInvestmentTxSignature: {keys: {txSignature: 1}, options: {unique: true}},
+    },
+    // Declared here (not only in SQL) so LoopBack's autoupdate keeps it: it drops
+    // FKs and indexes that the models do not declare.
+    foreignKeys: {
+      campaign: {
+        name: 'solanainvestment_campaignid_fkey',
+        entity: 'SolanaCampaign',
+        entityKey: 'campaignid',
+        foreignKey: 'campaignid',
+      },
     },
   },
 })
