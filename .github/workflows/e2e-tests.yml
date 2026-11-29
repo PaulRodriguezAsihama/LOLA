@@ -33,7 +33,7 @@ jobs:
   e2e-happy-path:
     name: 'E2E: Happy Path'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
 
     services:
       postgres:
@@ -75,13 +75,8 @@ jobs:
           npm run build
         working-directory: ./backend
 
-      - name: Start backend
-        run: |
-          PGPASSWORD=postgres123 psql -h localhost -U postgres -d potosi -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/postgres-init/01-init.sql"
-          node dist/migrate
-          node dist/index.js &
-          sleep 5
-        working-directory: ./backend
+      - name: Start backend + admin
+        run: bash scripts/ci/start-e2e-stack.sh
         env:
           DB_HOST: localhost
           DB_PORT: 5432
@@ -90,9 +85,15 @@ jobs:
           DB_NAME: potosi
           PORT: 5011
           HOST: 0.0.0.0
+          TOKEN_SECRET: ci-only-not-a-secret
+          TOKEN_EXPIRES_IN: 3600
+          SOLANA_RPC_URL: ${{ env.SOLANA_DEVNET_RPC }}
+          SOLANA_AUTHORITY_SECRET_KEY: ${{ secrets.SOLANA_AUTHORITY_SECRET_KEY }}
+          ADMIN_EMAIL: admin@cattle-token.com
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
 
       - name: Run E2E Happy Path
-        run: npx playwright test e2e/scenarios/happy-path.spec.ts --project=happy-path
+        run: npx playwright test --config=e2e/playwright.config.ts e2e/scenarios/happy-path.spec.ts --project=happy-path
         working-directory: ./admin
         env:
           ADMIN_URL: http://localhost:3000
@@ -120,7 +121,7 @@ jobs:
   e2e-soft-cap-partial:
     name: 'E2E: Soft Cap Partial'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     needs: e2e-happy-path
     # Allow running even if happy path fails (independent scenarios)
     if: always()
@@ -156,15 +157,8 @@ jobs:
         run: npx playwright install --with-deps chromium
         working-directory: ./admin
 
-      - name: Start backend
-        run: |
-          cd backend
-          npm ci
-          npm run build
-          PGPASSWORD=postgres123 psql -h localhost -U postgres -d potosi -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/postgres-init/01-init.sql"
-          node dist/migrate
-          node dist/index.js &
-          sleep 5
+      - name: Start backend + admin
+        run: bash scripts/ci/start-e2e-stack.sh
         env:
           DB_HOST: localhost
           DB_PORT: 5432
@@ -172,9 +166,16 @@ jobs:
           DB_PASS: postgres123
           DB_NAME: potosi
           PORT: 5011
+          HOST: 0.0.0.0
+          TOKEN_SECRET: ci-only-not-a-secret
+          TOKEN_EXPIRES_IN: 3600
+          SOLANA_RPC_URL: ${{ env.SOLANA_DEVNET_RPC }}
+          SOLANA_AUTHORITY_SECRET_KEY: ${{ secrets.SOLANA_AUTHORITY_SECRET_KEY }}
+          ADMIN_EMAIL: admin@cattle-token.com
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
 
       - name: Run E2E Soft Cap Partial
-        run: npx playwright test e2e/scenarios/soft-cap-partial.spec.ts --project=soft-cap-partial
+        run: npx playwright test --config=e2e/playwright.config.ts e2e/scenarios/soft-cap-partial.spec.ts --project=soft-cap-partial
         working-directory: ./admin
         env:
           ADMIN_URL: http://localhost:3000
@@ -202,7 +203,7 @@ jobs:
   e2e-fail-below-soft-cap:
     name: 'E2E: Fail Below Soft Cap'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     needs: e2e-soft-cap-partial
     if: always()
 
@@ -237,15 +238,8 @@ jobs:
         run: npx playwright install --with-deps chromium
         working-directory: ./admin
 
-      - name: Start backend
-        run: |
-          cd backend
-          npm ci
-          npm run build
-          PGPASSWORD=postgres123 psql -h localhost -U postgres -d potosi -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/postgres-init/01-init.sql"
-          node dist/migrate
-          node dist/index.js &
-          sleep 5
+      - name: Start backend + admin
+        run: bash scripts/ci/start-e2e-stack.sh
         env:
           DB_HOST: localhost
           DB_PORT: 5432
@@ -253,9 +247,16 @@ jobs:
           DB_PASS: postgres123
           DB_NAME: potosi
           PORT: 5011
+          HOST: 0.0.0.0
+          TOKEN_SECRET: ci-only-not-a-secret
+          TOKEN_EXPIRES_IN: 3600
+          SOLANA_RPC_URL: ${{ env.SOLANA_DEVNET_RPC }}
+          SOLANA_AUTHORITY_SECRET_KEY: ${{ secrets.SOLANA_AUTHORITY_SECRET_KEY }}
+          ADMIN_EMAIL: admin@cattle-token.com
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
 
       - name: Run E2E Fail Below Soft Cap
-        run: npx playwright test e2e/scenarios/fail-below-soft-cap.spec.ts --project=fail-below-soft-cap
+        run: npx playwright test --config=e2e/playwright.config.ts e2e/scenarios/fail-below-soft-cap.spec.ts --project=fail-below-soft-cap
         working-directory: ./admin
         env:
           ADMIN_URL: http://localhost:3000
