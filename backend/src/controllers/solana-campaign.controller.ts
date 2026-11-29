@@ -251,6 +251,9 @@ export class SolanaCampaignController {
     try {
       return await this.solanaCampaignLaunchService.launchCampaign(campaignId, callerRole, triggeredBy);
     } catch (error: unknown) {
+      if (error instanceof HttpErrors.HttpError) {
+        throw error; // already has the right status (e.g. 422 when preflight blocks)
+      }
       const msg = error instanceof Error ? error.message : String(error);
       if (msg.includes('not found')) {
         throw new HttpErrors.NotFound(msg);

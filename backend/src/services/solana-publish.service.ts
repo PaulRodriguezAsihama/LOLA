@@ -1,5 +1,6 @@
 import {inject, BindingScope, injectable} from '@loopback/core';
 import {repository} from '@loopback/repository';
+import {HttpErrors} from '@loopback/rest';
 import {Project, Campaign, Token} from '../models';
 import {ProjectState} from '../enums';
 import {ProjectRepository, CampaignRepository, TokenRepository} from '../repositories';
@@ -102,6 +103,13 @@ export class SolanaPublishService {
     const tokenPrice = token.price ?? 1;
     const uri = '';
     const collateralAmount = campaign.warranty ? Math.floor(campaign.warranty * (campaign.fundraisingGoal ?? 0) / 100) : 0;
+    // Project tokens must be backed by collateral (only memecoins may use 0,
+    // and they are created through /solana-campaigns, not this publisher).
+    if (collateralAmount <= 0) {
+      throw new HttpErrors.UnprocessableEntity(
+        'El proyecto necesita una garantía (warranty) mayor a 0 sobre una meta mayor a 0 para publicarse on-chain: los tokens de proyecto requieren colateral.',
+      );
+    }
     const templateIdNum = project.isPermanent ? 1 : 2;
 
     const transaction = await this.projectRepository.dataSource.beginTransaction({
