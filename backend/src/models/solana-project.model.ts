@@ -7,7 +7,7 @@ import {TimeStamp} from './time-stamp.model';
     forceId: false,
     allowExtendedOperators: true,
     indexes: {
-      uniqueProjectId: {keys: {projectId: 1}, unique: true},
+      uniqueProjectId: {keys: {projectId: 1}, options: {unique: true}},
     },
   },
 })

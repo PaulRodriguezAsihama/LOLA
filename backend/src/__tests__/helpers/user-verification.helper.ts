@@ -4,6 +4,7 @@ import fileStoragesJson from '../../seed-data/forTest/FileStorages.json';
 import identityFilesJson from '../../seed-data/forTest/IdentityFiles.json';
 import identityRequestsJson from '../../seed-data/forTest/IdentityRequests.json';
 import {fileStorageRepository, identityFileRepository, identityRequestRepository} from './repository.helpers';
+import {deleteFileStoragesById as deleteFileStoragesByIdSql} from '../../utils/project-deletion';
 
 export const countryUSAId = '2fd26807-41ec-4411-b7cd-951c96ed500a';
 export const countryWithouRegions = 'f71f9d4b-b47d-468e-b5e5-70d4d59865be';
@@ -72,14 +73,7 @@ export async function loadFileStoragesFromJson() {
 }
 
 export async function deleteFileStoragesById(ids: string[]) {
-  if (ids.length === 0) return [];
-
-  const query = `
-    DELETE FROM "filestorage"
-    WHERE id = ANY($1);
-  ;`;
-
-  await fileStorageRepository.dataSource.execute(query, [ids]);
+  await deleteFileStoragesByIdSql(fileStorageRepository.dataSource, ids);
 }
 
 export async function unloadFileStoragesFromJson() {

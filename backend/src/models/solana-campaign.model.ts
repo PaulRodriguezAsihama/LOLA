@@ -23,7 +23,17 @@ export type SolanaCampaignState = typeof SOLANA_CAMPAIGN_STATES[number];
     forceId: false,
     allowExtendedOperators: true,
     indexes: {
-      uniqueCampaignId: {keys: {campaignId: 1}, unique: true},
+      uniqueCampaignId: {keys: {campaignId: 1}, options: {unique: true}},
+    },
+    // Declared here (not only in SQL) so LoopBack's autoupdate keeps it: it drops
+    // FKs and indexes that the models do not declare.
+    foreignKeys: {
+      project: {
+        name: 'solanacampaign_projectid_fkey',
+        entity: 'SolanaProject',
+        entityKey: 'projectid',
+        foreignKey: 'projectid',
+      },
     },
   },
 })

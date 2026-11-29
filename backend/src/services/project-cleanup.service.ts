@@ -8,7 +8,7 @@ import {SolanaProjectService} from './solana-project.service';
 import {LocalStorageService} from './local-storage.service';
 import {ProjectService} from './project.service';
 import {Paginated} from '../types/general';
-import {deleteProjectsById} from '../__tests__/helpers/project.helpers';
+import {deleteProjectsById} from '../utils/project-deletion';
 import {isValidUUID} from '../utils/validations';
 
 export interface SoftDeleteProjectRequest {
@@ -153,7 +153,7 @@ export class ProjectCleanupService {
     });
 
     try {
-      await deleteProjectsById([projectId], transaction);
+      await deleteProjectsById(this.projectRepository.dataSource, [projectId], transaction);
       if (filesToDelete.length > 0) {
         await this.localStorageService.deleteFiles(filesToDelete, transaction);
       }

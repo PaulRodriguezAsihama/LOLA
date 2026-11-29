@@ -7,8 +7,7 @@ import {inject} from '@loopback/core';
 import {repository} from '@loopback/repository';
 import {del, HttpErrors, param, patch, post, requestBody, Response, RestBindings} from '@loopback/rest';
 import moment from 'moment';
-import {deleteProjectsById} from '../__tests__/helpers/project.helpers';
-import {deleteFileStoragesById} from '../__tests__/helpers/user-verification.helper';
+import {deleteFileStoragesById, deleteProjectsById} from '../utils/project-deletion';
 import {UserRole} from '../enums';
 import {NewFileStorageWithRelations, Project} from '../models';
 import {AuditRepository, CampaignRepository, ChannelRepository, CompanyChannelRepository, CompanyFileStorageRepository, CompanyLocationRepository, CompanyRepository, FileStorageRepository, IdentityFileRepository, IdentityRequestRepository, LocationRepository, MilestoneRepository, NewRepository, PaymentRepository, ProjectFileStorageRepository, ProjectLocationRepository, ProjectRepository, TeamMemberRepository, TokenRepository, UserChannelRepository, UserCredentialRepository} from '../repositories';
@@ -158,8 +157,18 @@ export class TestProjectController {
       isolationLevel: 'READ COMMITTED'
     });
     const files = await this.projectService.findAllProjectFiles(id);
-    await deleteProjectsById([id], transaction);
-    await deleteFileStoragesById(files.map(f => f.id));
+    // Both deletes inside the transaction, and commit it: before, the transaction
+    // was never committed (nothing got deleted) and the file delete ran outside
+    // it, waiting on rows that transaction kept locked.
+    try {
+      const ds = this.projectRepository.dataSource;
+      await deleteProjectsById(ds, [id], transaction);
+      await deleteFileStoragesById(ds, files.map(f => f.id), transaction);
+      await transaction.commit();
+    } catch (error) {
+      await transaction.rollback();
+      throw error;
+    }
   }
 
   @patch('/test-projects/{id}/activate')

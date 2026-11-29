@@ -51,8 +51,8 @@ export type TxErrorType = typeof TX_ERROR_TYPES[number];
     forceId: false,
     allowExtendedOperators: true,
     indexes: {
-      uniqueTxId: {keys: {txId: 1}, unique: true},
-      uniqueSignature: {keys: {signature: 1}, unique: true, sparse: true},
+      uniqueTxId: {keys: {txId: 1}, options: {unique: true}},
+      uniqueSignature: {keys: {signature: 1}, options: {unique: true}},
       referenceIndex: {keys: {referenceType: 1, referenceId: 1}},
       statusIndex: {keys: {status: 1, attempts: 1}},
     },

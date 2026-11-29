@@ -12,7 +12,7 @@ import {TimeStamp} from './time-stamp.model';
           templateId: 1,
           version: 1,
         },
-        unique: true,
+        options: {unique: true},
       },
     },
   },
