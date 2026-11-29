@@ -6,6 +6,7 @@ import { ThemeProvider as MuiThemeProvider } from '@mui/material/styles'
 import CssBaseline from '@mui/material/CssBaseline'
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter'
 import { SolanaWalletProvider } from '@/contexts/SolanaWalletProvider'
+import { PollarWalletProvider } from '@/contexts/PollarWalletProvider'
 import { getMemeTheme } from '@/theme/theme'
 
 export function Providers({ children }: { children: ReactNode }) {
@@ -25,7 +26,9 @@ export function Providers({ children }: { children: ReactNode }) {
       <QueryClientProvider client={queryClient}>
         <MuiThemeProvider theme={theme}>
           <CssBaseline />
-          <SolanaWalletProvider>{children}</SolanaWalletProvider>
+          <SolanaWalletProvider>
+            <PollarWalletProvider>{children}</PollarWalletProvider>
+          </SolanaWalletProvider>
         </MuiThemeProvider>
       </QueryClientProvider>
     </AppRouterCacheProvider>
