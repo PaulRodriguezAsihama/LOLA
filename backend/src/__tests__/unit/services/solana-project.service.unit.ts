@@ -89,17 +89,22 @@ describe('SolanaProjectService (unit)', () => {
       expect((repository.create as sinon.SinonStub).calledOnce).to.equal(true);
     });
 
-    it('rejects creation when symbol+authority combination already exists', async () => {
+    // projectId is derived from symbol+authority and create() is idempotent:
+    // an existing project (with its on-chain tx recorded) is returned as-is.
+    it('returns the existing project for the same symbol+authority (idempotent)', async () => {
       const {service, repository} = createMockServices();
 
-      (repository.findOne as sinon.SinonStub).resolves({
+      const existing = {
         projectId: 'existing-pid',
         symbol: 'CTP',
-      } as SolanaProject);
+        metadata: {onChainTx: 'existing-signature'},
+      } as unknown as SolanaProject;
+      (repository.findOne as sinon.SinonStub).resolves(existing);
 
-      await expect(
-        service.create(validInput),
-      ).to.be.rejectedWith(/already exists/);
+      const result = await service.create(validInput);
+
+      expect(result).to.equal(existing);
+      expect((repository.create as sinon.SinonStub).called).to.equal(false);
     });
 
     it('rejects empty name', async () => {

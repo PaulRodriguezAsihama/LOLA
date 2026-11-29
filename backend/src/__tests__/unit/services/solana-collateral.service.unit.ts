@@ -105,8 +105,13 @@ describe('SolanaCollateralService (unit)', () => {
       } as SolanaCollateral;
 
       (collateralRepository.create as sinon.SinonStub).resolves(createdDeposit);
+      // deposit() now always executes the on-chain instruction; stub it here
+      // (no Solana client in unit tests).
+      const onChain = sinon.stub(service, 'executeDepositCollateralOnChain').resolves('test-signature');
 
       const result = await service.deposit(validInput);
+
+      expect(onChain.calledOnceWith(validInput, createdDeposit)).to.equal(true);
 
       expect(result.depositId).to.equal(expectedDepositId);
       expect(result.status).to.equal('pending');
