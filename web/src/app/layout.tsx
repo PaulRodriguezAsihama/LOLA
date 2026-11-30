@@ -1,18 +1,12 @@
 import type { Metadata } from 'next'
-import { Baloo_2, Nunito } from 'next/font/google'
+import { Montserrat } from 'next/font/google'
 import { Providers } from '@/components/Providers'
 import './globals.css'
 
-const baloo = Baloo_2({
+const montserrat = Montserrat({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-baloo',
-})
-
-const nunito = Nunito({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-nunito',
+  variable: '--font-montserrat',
 })
 
 export const metadata: Metadata = {
@@ -22,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${baloo.variable} ${nunito.variable}`}>
+    <html lang="es" className={montserrat.variable}>
       <body>
         <Providers>{children}</Providers>
       </body>

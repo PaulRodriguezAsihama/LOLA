@@ -28,7 +28,7 @@ export default function HomePage() {
           >
             Memecoins 🐮
           </Typography>
-          <Typography variant="h6" align="center" sx={{ color: 'var(--mem-muted)', fontWeight: 600, mb: 6 }}>
+          <Typography variant="h6" align="center" sx={{ color: 'var(--mem-accent)', fontWeight: 600, mb: 6 }}>
             Tokens meme respaldados por ganado real, en Solana.
           </Typography>
 
@@ -81,7 +81,7 @@ export default function HomePage() {
                         <Button
                           fullWidth
                           variant="contained"
-                          sx={{ bgcolor: 'var(--mem-primary)', color: 'var(--mem-bg)', borderRadius: 999, mt: 1 }}
+                          sx={{ bgcolor: 'var(--mem-accent)', color: 'var(--mem-bg)', borderRadius: 999, mt: 1, '&:hover': { bgcolor: 'var(--mem-accent-dark)' } }}
                         >
                           Ver página →
                         </Button>

@@ -2,39 +2,36 @@
 
 import { createTheme, responsiveFontSizes, type Theme } from '@mui/material/styles'
 
-// PENGU-style palette (defaults for VACA / "vaca-crema" preset)
 export const PALETTE = {
-  cream: '#FFF8E7',
-  creamSoft: '#FFF3D6',
-  navy: '#0B2341',
-  navySoft: '#16345F',
-  sky: '#00B4D8',
-  skyDark: '#0096B5',
-  banana: '#FFC145',
-  coral: '#FF7A59',
-  green: '#6BA539',
-  ink: '#16213F',
-  muted: '#6B7490',
-  line: '#F0E6CF',
+  background: '#0F1015',
+  surface: '#191629',
+  surfaceSecondary: '#13161F',
+  border: '#292638',
+  text: '#F5F5F7',
+  muted: '#9296A8',
+  yellow: '#FFD43B',
+  orange: '#FF9900',
+  purple: '#7955FF',
+  lightPurple: '#A18AFF',
+  turquoise: '#45D6C5',
 }
 
 let cached: Theme | null = null
 
 export function getMemeTheme(): Theme {
   if (cached) return cached
-  const fontFamily =
-    ["'Baloo 2'", "'Nunito'", 'system-ui', 'sans-serif'].join(', ')
+  const fontFamily = ['var(--font-montserrat)', 'sans-serif'].join(', ')
   const theme = createTheme({
     palette: {
-      mode: 'light',
-      primary: { main: PALETTE.navy, light: PALETTE.navySoft, dark: '#07182E', contrastText: PALETTE.cream },
-      secondary: { main: PALETTE.sky, light: '#4CC2DC', dark: PALETTE.skyDark, contrastText: '#FFFFFF' },
-      success: { main: PALETTE.green },
-      warning: { main: PALETTE.banana },
-      error: { main: PALETTE.coral },
-      info: { main: PALETTE.sky },
-      background: { default: PALETTE.cream, paper: '#FFFFFF' },
-      text: { primary: PALETTE.ink, secondary: PALETTE.muted },
+      mode: 'dark',
+      primary: { main: PALETTE.yellow, light: '#FFE274', dark: PALETTE.orange, contrastText: PALETTE.background },
+      secondary: { main: PALETTE.purple, light: PALETTE.lightPurple, dark: '#5E3DE0', contrastText: PALETTE.text },
+      success: { main: PALETTE.turquoise },
+      warning: { main: PALETTE.yellow },
+      error: { main: '#FF6B6B' },
+      info: { main: PALETTE.lightPurple },
+      background: { default: PALETTE.background, paper: PALETTE.surface },
+      text: { primary: PALETTE.text, secondary: PALETTE.muted },
     },
     shape: { borderRadius: 16 },
     typography: {
@@ -54,22 +51,43 @@ export function getMemeTheme(): Theme {
             borderRadius: 999,
             paddingInline: 24,
             paddingBlock: 10,
+            fontWeight: 700,
+            letterSpacing: '0.025em',
+          },
+          contained: {
+            color: PALETTE.background,
+            '&:hover': { backgroundColor: PALETTE.orange },
+            '&.Mui-disabled': { color: PALETTE.muted },
+          },
+          outlined: {
+            borderColor: PALETTE.purple,
+            color: PALETTE.lightPurple,
+            '&:hover': { borderColor: PALETTE.lightPurple, backgroundColor: 'rgba(121, 85, 255, 0.08)' },
           },
         },
       },
       MuiCard: {
         styleOverrides: {
           root: {
-            borderRadius: 24,
-            boxShadow: '0 12px 40px rgba(11, 35, 65, 0.08)',
+            borderRadius: 20,
+            border: `1px solid ${PALETTE.border}`,
+            backgroundColor: PALETTE.surface,
+            boxShadow: '0 18px 48px rgba(0, 0, 0, 0.24)',
           },
         },
       },
       MuiPaper: {
         styleOverrides: {
           root: {
-            borderRadius: 24,
+            borderRadius: 20,
+            backgroundColor: PALETTE.surface,
           },
+        },
+      },
+      MuiCssBaseline: {
+        styleOverrides: {
+          body: { backgroundColor: PALETTE.background },
+          a: { color: PALETTE.yellow },
         },
       },
     },

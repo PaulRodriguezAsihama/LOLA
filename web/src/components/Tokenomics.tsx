@@ -4,7 +4,7 @@ import Box from '@mui/material/Box'
 import Grid from '@mui/material/Grid'
 import Typography from '@mui/material/Typography'
 import type { MemeTokenSummary } from '@/lib/memeClient'
-import { formatUsd, formatCompact, formatNumber } from '@/lib/format'
+import { formatUsd, formatCompact, formatNumber, formatPercent, getCollateralPct } from '@/lib/format'
 
 export function Tokenomics({ meme }: { meme: MemeTokenSummary | null }) {
   if (!meme) return null
@@ -12,6 +12,7 @@ export function Tokenomics({ meme }: { meme: MemeTokenSummary | null }) {
   const goalUsd = meme.fundingGoal ? meme.fundingGoal / 10 ** 6 : null
   const softUsd = meme.minFundingGoal ? meme.minFundingGoal / 10 ** 6 : null
   const vaultUsd = meme.totalCollateral / 10 ** 6
+  const collateralPct = getCollateralPct(meme.totalCollateral, meme.fundingGoal)
   const herdCount = typeof meme.herd?.count === 'number' ? meme.herd.count : 50
   const herdPrice =
     typeof meme.herd?.avgPriceUsd === 'number' ? meme.herd.avgPriceUsd : 1200
@@ -33,7 +34,9 @@ export function Tokenomics({ meme }: { meme: MemeTokenSummary | null }) {
       icon: '🏦',
       title: 'Vault colateral',
       value: `${formatUsd(vaultUsd)} USDT`,
-      desc: '20% de la meta reservado como colateral on-chain para dar respaldo al token.',
+      desc: collateralPct !== null
+        ? `${formatPercent(collateralPct)} de la meta confirmado como colateral on-chain.`
+        : 'Colateral on-chain confirmado; porcentaje no disponible sin una meta válida.',
     },
     {
       icon: '🐄',
@@ -64,11 +67,12 @@ export function Tokenomics({ meme }: { meme: MemeTokenSummary | null }) {
       <Typography
         variant="h2"
         align="center"
+        className="meme-section-title"
         sx={{ color: 'var(--mem-ink)', fontSize: { xs: 36, md: 48 }, mb: 2 }}
       >
         Tokenomics 🪙
       </Typography>
-      <Typography variant="h6" align="center" sx={{ color: 'var(--mem-muted)', fontWeight: 600, mb: 6 }}>
+      <Typography variant="h6" align="center" sx={{ color: 'var(--mem-accent)', fontWeight: 600, mb: 6 }}>
         Una memecoin con respaldo real: vacas, vault y comunidad.
       </Typography>
 

@@ -168,7 +168,7 @@ export function BuyCard({
             disabled={connecting}
             onClick={handleConnect}
             startIcon={<span>🦊</span>}
-            sx={{ bgcolor: 'var(--mem-primary)', color: 'var(--mem-bg)', py: 1.5, fontSize: 16 }}
+            sx={{ bgcolor: 'var(--mem-accent)', color: 'var(--mem-bg)', py: 1.5, fontSize: 16, '&:hover': { bgcolor: 'var(--mem-accent-dark)' } }}
           >
             {connecting ? 'Conectando…' : 'Connect Phantom'}
           </Button>
@@ -198,8 +198,8 @@ export function BuyCard({
                 sx={{
                   borderRadius: 99,
                   ...(amountUsd === p
-                    ? { bgcolor: 'var(--mem-accent)', color: '#fff', '&:hover': { bgcolor: 'var(--mem-accent-dark)' } }
-                    : { borderColor: 'var(--mem-line)', color: 'var(--mem-ink)' }),
+                    ? { bgcolor: 'var(--mem-accent)', color: 'var(--mem-bg)', '&:hover': { bgcolor: 'var(--mem-accent-dark)' } }
+                    : { borderColor: 'var(--mem-purple)', color: 'var(--mem-purple-light)' }),
                 }}
               >
                 ${p}
@@ -235,7 +235,7 @@ export function BuyCard({
             disabled={busy || amountUsd <= 0}
             onClick={handleBuy}
             startIcon={busy ? <CircularProgress size={18} color="inherit" /> : <span>🐮</span>}
-            sx={{ py: 1.5, fontSize: 16, bgcolor: 'var(--mem-primary)', color: 'var(--mem-bg)' }}
+            sx={{ py: 1.5, fontSize: 16, bgcolor: 'var(--mem-accent)', color: 'var(--mem-bg)', '&:hover': { bgcolor: 'var(--mem-accent-dark)' } }}
           >
             {busy ? (stage ?? 'Procesando…') : `Invest ${formatUsd(amountUsd)}`}
           </Button>

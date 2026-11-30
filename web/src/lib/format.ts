@@ -27,6 +27,23 @@ export function formatCompact(value: number): string {
   }).format(value)
 }
 
+export function formatPercent(value: number): string {
+  return `${new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 }).format(value)}%`
+}
+
+export function getCollateralPct(totalCollateral: number, fundingGoal: number | null): number | null {
+  if (
+    fundingGoal === null ||
+    !Number.isFinite(fundingGoal) ||
+    fundingGoal <= 0 ||
+    !Number.isFinite(totalCollateral) ||
+    totalCollateral < 0
+  ) {
+    return null
+  }
+  return (totalCollateral / fundingGoal) * 100
+}
+
 /** TRIMMED public key -> "AbC…xYz" */
 export function shortAddress(address: string, chars = 4): string {
   if (!address) return ''

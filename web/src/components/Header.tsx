@@ -51,8 +51,8 @@ export function Header({ symbol, showNav = true }: { symbol: string; showNav?: b
         display: 'flex',
         alignItems: 'center',
         gap: 1,
-        bgcolor: 'rgba(255,255,255,0.95)',
-        border: '1.5px solid var(--mem-line)',
+        bgcolor: 'var(--mem-bg-soft)',
+        border: '1px solid var(--mem-line)',
         px: 1.5,
         py: 0.75,
         borderRadius: 999,
@@ -76,9 +76,9 @@ export function Header({ symbol, showNav = true }: { symbol: string; showNav?: b
       disabled={connecting}
       onClick={handleConnect}
       sx={{
-        background: 'var(--mem-primary)',
+        background: 'var(--mem-accent)',
         color: 'var(--mem-bg)',
-        '&:hover': { background: 'var(--mem-ink)' },
+        '&:hover': { background: 'var(--mem-accent-dark)' },
       }}
     >
       {connecting ? 'Conectando…' : 'Connect Wallet'}
@@ -90,9 +90,9 @@ export function Header({ symbol, showNav = true }: { symbol: string; showNav?: b
       position="sticky"
       elevation={0}
       sx={{
-        bgcolor: 'rgba(255, 248, 231, 0.85)',
+        bgcolor: 'rgba(15, 16, 21, 0.88)',
         backdropFilter: 'blur(12px)',
-        borderBottom: '1.5px solid var(--mem-line)',
+        borderBottom: '1px solid var(--mem-line)',
         color: 'var(--mem-ink)',
       }}
     >
@@ -106,7 +106,7 @@ export function Header({ symbol, showNav = true }: { symbol: string; showNav?: b
               width: 38,
               height: 38,
               borderRadius: '50%',
-              background: 'var(--mem-primary)',
+              background: 'var(--mem-accent)',
               color: 'var(--mem-bg)',
               display: 'grid',
               placeItems: 'center',

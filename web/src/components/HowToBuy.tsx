@@ -41,6 +41,7 @@ export function HowToBuy({
       <Typography
         variant="h2"
         align="center"
+        className="meme-section-title"
         sx={{ color: 'var(--mem-ink)', fontSize: { xs: 36, md: 48 }, mb: 6 }}
       >
         How to Buy 🐮
@@ -56,7 +57,7 @@ export function HowToBuy({
                     width: 48,
                     height: 48,
                     borderRadius: '50%',
-                    background: 'var(--mem-primary)',
+                    background: 'var(--mem-purple)',
                     color: 'var(--mem-bg)',
                     display: 'grid',
                     placeItems: 'center',
@@ -92,8 +93,8 @@ export function HowToBuy({
           rel="noreferrer"
           variant="outlined"
           sx={{
-            borderColor: 'var(--mem-primary)',
-            color: 'var(--mem-primary)',
+            borderColor: 'var(--mem-purple)',
+            color: 'var(--mem-purple-light)',
             borderRadius: 999,
             px: 5,
             py: 1.25,
