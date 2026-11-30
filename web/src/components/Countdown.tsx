@@ -25,8 +25,8 @@ function Unit({ value, label }: { value: string; label: string }) {
   return (
     <Box
       sx={{
-        bgcolor: 'rgba(255,255,255,0.92)',
-        border: '1.5px solid var(--mem-line)',
+        bgcolor: 'var(--mem-surface)',
+        border: '1px solid var(--mem-line)',
         borderRadius: 3,
         px: { xs: 2, sm: 3 },
         py: { xs: 1, sm: 1.5 },
@@ -37,7 +37,7 @@ function Unit({ value, label }: { value: string; label: string }) {
       <Box sx={{ fontSize: { xs: 22, sm: 28 }, fontWeight: 900, color: 'var(--mem-ink)', lineHeight: 1 }}>
         {value}
       </Box>
-      <Box sx={{ fontSize: 12, fontWeight: 700, color: 'var(--mem-muted)', textTransform: 'uppercase', mt: 0.5 }}>
+      <Box sx={{ fontSize: 11, fontWeight: 700, color: 'var(--mem-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', mt: 0.5 }}>
         {label}
       </Box>
     </Box>

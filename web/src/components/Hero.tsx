@@ -18,6 +18,20 @@ export function Hero({ meme }: { meme: MemeTokenSummary | null }) {
   const goalLabel = goalUsd !== null ? formatUsd(goalUsd) : '—'
   const progress = Math.min(100, meme.progressPct || 0)
   const herdCount = typeof meme.herd?.count === 'number' ? meme.herd.count : null
+  const campaignStatusLabels: Record<string, string> = {
+    draft: 'Borrador',
+    collateral_pending: 'Colateral pendiente',
+    active: 'Fundraising live',
+    partial_success: 'Meta mínima alcanzada',
+    success: 'Meta alcanzada',
+    settlement_pending: 'Liquidación pendiente',
+    settled: 'Finalizada',
+    failed: 'No alcanzó la meta',
+    cancelled: 'Cancelada',
+  }
+  const statusLabel = meme.state
+    ? campaignStatusLabels[meme.state] ?? `Estado: ${meme.state}`
+    : 'Estado no disponible'
 
   return (
     <Box
@@ -29,11 +43,12 @@ export function Hero({ meme }: { meme: MemeTokenSummary | null }) {
         <Grid item xs={12} md={6}>
           <Box sx={{ maxWidth: 560, mx: 'auto', textAlign: { xs: 'center', md: 'left' } }}>
             <Box sx={{ display: 'flex', gap: 1, justifyContent: { xs: 'center', md: 'flex-start' }, mb: 3, flexWrap: 'wrap' }}>
-              <span className="meme-chip">
-                <span className="meme-pulse-dot" /> Fundraising live
+              <span className={`meme-chip meme-status-${meme.state ?? 'unknown'}`}>
+                {meme.state === 'active' ? <span className="meme-pulse-dot" /> : <span className="meme-status-dot" />}
+                {statusLabel}
               </span>
-              <span className="meme-chip">🟢 Solana</span>
-              <span className="meme-chip">🐮 Real cattle backed</span>
+              <span className="meme-chip">Solana</span>
+              <span className="meme-chip">Respaldo ganadero</span>
             </Box>
 
             <Typography
@@ -50,7 +65,7 @@ export function Hero({ meme }: { meme: MemeTokenSummary | null }) {
 
             <Typography
               variant="h5"
-              sx={{ color: 'var(--mem-muted)', fontWeight: 600, mb: 3, maxWidth: 460, mx: { xs: 'auto', md: 0 } }}
+              sx={{ color: 'var(--mem-accent)', fontWeight: 600, mb: 3, maxWidth: 460, mx: { xs: 'auto', md: 0 } }}
             >
               {meme.tagline ||
                 `The ${meme.symbol} memecoin backed by real cattle. Stake your claim on the herd.`}
@@ -98,11 +113,11 @@ export function Hero({ meme }: { meme: MemeTokenSummary | null }) {
                 variant="contained"
                 size="large"
                 sx={{
-                  bgcolor: 'var(--mem-primary)',
+                  bgcolor: 'var(--mem-accent)',
                   color: 'var(--mem-bg)',
                   fontSize: 17,
                   px: 4,
-                  '&:hover': { bgcolor: 'var(--mem-ink)' },
+                  '&:hover': { bgcolor: 'var(--mem-accent-dark)' },
                 }}
               >
                 Buy {meme.symbol}
@@ -113,8 +128,8 @@ export function Hero({ meme }: { meme: MemeTokenSummary | null }) {
                 variant="outlined"
                 size="large"
                 sx={{
-                  borderColor: 'var(--mem-primary)',
-                  color: 'var(--mem-primary)',
+                  borderColor: 'var(--mem-purple)',
+                  color: 'var(--mem-purple-light)',
                   fontSize: 17,
                   px: 4,
                 }}
